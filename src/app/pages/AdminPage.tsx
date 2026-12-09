@@ -25,6 +25,7 @@ import {
   FileText,
   ShieldCheck,
   MapPin,
+  UserPlus,
 } from "lucide-react";
 import {
   adminGetSubmissions,
@@ -72,6 +73,7 @@ export function AdminPage() {
   const [rescuerForm, setRescuerForm] = useState<Partial<Rescuer> | null>(null);
   const [editingRescuer, setEditingRescuer] = useState<Rescuer | null>(null);
   const [pendingRescuerIds, setPendingRescuerIds] = useState<Record<string, string>>({});
+  const [pendingRescuerFromSub, setPendingRescuerFromSub] = useState<string | null>(null);
 
   const loadData = useCallback(async () => {
     setLoading(true);
@@ -264,8 +266,13 @@ export function AdminPage() {
     if (!rescuerForm) return;
     setActionLoading("rescuer");
     try {
-      await adminCreateRescuer(password, rescuerForm);
+      const result = await adminCreateRescuer(password, rescuerForm);
       await loadData();
+      // If created from a pending submission, auto-select the new rescuer
+      if (pendingRescuerFromSub && result?.rescuer?.id) {
+        setPendingRescuerIds((prev) => ({ ...prev, [pendingRescuerFromSub]: result.rescuer.id }));
+      }
+      setPendingRescuerFromSub(null);
       setRescuerForm(null);
     } catch (err) {
       console.error("Error creating rescuer:", err);
@@ -586,11 +593,11 @@ export function AdminPage() {
                     )}
 
                     {/* Rescuer assignment before approval */}
-                    {rescuers.length > 0 && (
-                      <div className="p-3 bg-primary/5 border border-primary/10 rounded-xl">
-                        <label className="block text-muted-foreground mb-1.5" style={{ fontSize: "0.75rem", fontWeight: 500 }}>
-                          Vincular perfil de rescatista al aprobar
-                        </label>
+                    <div className="p-3 bg-primary/5 border border-primary/10 rounded-xl">
+                      <label className="block text-muted-foreground mb-1.5" style={{ fontSize: "0.75rem", fontWeight: 500 }}>
+                        Vincular perfil de rescatista al aprobar
+                      </label>
+                      {rescuers.length > 0 ? (
                         <select
                           value={pendingRescuerIds[sub.id] || ""}
                           onChange={(e) => setPendingRescuerIds((prev) => ({ ...prev, [sub.id]: e.target.value }))}
@@ -604,11 +611,40 @@ export function AdminPage() {
                             </option>
                           ))}
                         </select>
-                        <p className="text-muted-foreground mt-1" style={{ fontSize: "0.6875rem" }}>
-                          Si seleccionas un rescatista, se vinculara automaticamente al aprobar
+                      ) : (
+                        <p className="text-muted-foreground" style={{ fontSize: "0.8125rem" }}>
+                          No hay rescatistas registrados aun
+                        </p>
+                      )}
+                      <div className="flex items-center gap-2 mt-2">
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setPendingRescuerFromSub(sub.id);
+                            setEditingRescuer(null);
+                            setRescuerForm({
+                              nombre: sub.contactoNombre || "",
+                              foto: "",
+                              bio: sub.contactoSobreTi || "",
+                              facebook: sub.contactoFacebook || "",
+                              instagram: sub.contactoInstagram || "",
+                              tiktok: sub.contactoTiktok || "",
+                              web: sub.contactoWeb || "",
+                              email: sub.contactoEmail || "",
+                              whatsapp: sub.contactoWhatsapp || "",
+                            });
+                          }}
+                          className="flex items-center gap-1.5 px-3 py-1.5 bg-primary text-primary-foreground rounded-lg hover:opacity-90 transition-opacity"
+                          style={{ fontSize: "0.8125rem", fontWeight: 500 }}
+                        >
+                          <UserPlus className="w-3.5 h-3.5" />
+                          Crear rescatista desde este contacto
+                        </button>
+                        <p className="text-muted-foreground flex-1" style={{ fontSize: "0.6875rem" }}>
+                          Se pre-llenara con los datos de {sub.contactoNombre}
                         </p>
                       </div>
-                    )}
+                    </div>
                   </div>
                 )}
               </div>
@@ -1206,11 +1242,11 @@ export function AdminPage() {
 
       {/* Rescuer Form Modal */}
       {rescuerForm && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/40 backdrop-blur-sm p-4" onClick={() => { setRescuerForm(null); setEditingRescuer(null); }}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/40 backdrop-blur-sm p-4" onClick={() => { setRescuerForm(null); setEditingRescuer(null); setPendingRescuerFromSub(null); }}>
           <div className="bg-background border border-border rounded-2xl w-full max-w-lg shadow-xl max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
             <div className="p-6 border-b border-border">
-              <h2 style={{ fontSize: "1.125rem", fontWeight: 600 }}>{editingRescuer ? "Editar rescatista" : "Nuevo rescatista"}</h2>
-              <p className="text-muted-foreground mt-1" style={{ fontSize: "0.875rem" }}>{editingRescuer ? "Actualiza la informacion del perfil" : "Agrega un nuevo perfil de rescatista"}</p>
+              <h2 style={{ fontSize: "1.125rem", fontWeight: 600 }}>{editingRescuer ? "Editar rescatista" : pendingRescuerFromSub ? "Nuevo rescatista (desde envio)" : "Nuevo rescatista"}</h2>
+              <p className="text-muted-foreground mt-1" style={{ fontSize: "0.875rem" }}>{editingRescuer ? "Actualiza la informacion del perfil" : pendingRescuerFromSub ? "Revisa y ajusta los datos pre-llenados del contacto" : "Agrega un nuevo perfil de rescatista"}</p>
             </div>
             <div className="p-6 space-y-4">
               {[
@@ -1244,7 +1280,7 @@ export function AdminPage() {
                 {actionLoading === "rescuer" ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
                 {editingRescuer ? "Guardar cambios" : "Crear rescatista"}
               </button>
-              <button onClick={() => { setRescuerForm(null); setEditingRescuer(null); }} className="px-4 py-2.5 border border-border rounded-xl hover:bg-muted transition-colors" style={{ fontSize: "0.875rem" }}>Cancelar</button>
+              <button onClick={() => { setRescuerForm(null); setEditingRescuer(null); setPendingRescuerFromSub(null); }} className="px-4 py-2.5 border border-border rounded-xl hover:bg-muted transition-colors" style={{ fontSize: "0.875rem" }}>Cancelar</button>
             </div>
           </div>
         </div>
