@@ -13,7 +13,7 @@ import { projectId, publicAnonKey } from "/utils/supabase/info";
 import { SEO } from "../components/SEO";
 
 const HERO_IMG =
-  "https://images.unsplash.com/photo-1768676758480-44e11e5c164a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx0aHJlZSUyMGRvZ3MlMjB0b2dldGhlciUyMG91dGRvb3JzJTIwZ29sZGVuJTIwbGlnaHR8ZW58MXx8fHwxNzcyNTkxNTgzfDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral";
+  "https://teal-united-parrot-418.mypinata.cloud/ipfs/bafybeifjzhjkr7pkjbywne2cemthav3plevi4xofd3esmdbwd2pod7g2du/Zeus.png";
 
 const API_BASE = `https://${projectId}.supabase.co/functions/v1/make-server-ba60542a`;
 
@@ -121,31 +121,51 @@ export function SobreMiPage() {
               style={{ opacity: shadeOpacity }}
             />
 
-            {/* Centered title — drifts upward on scroll */}
-            <div className="fixed inset-0 w-full h-screen flex items-center justify-center">
-              <div
-                className="text-center px-6 py-10 max-w-2xl"
-                style={{
-                  marginTop: -titleOffset,
-                  background: "rgba(0,0,0,0.45)",
-                  backdropFilter: "blur(4px)",
-                  borderRadius: "1.5rem",
-                }}
-              >
-                <PawPrint className="w-10 h-10 text-primary mx-auto mb-4" />
+            {/* Bottom gradient for text readability */}
+            <div
+              className="fixed inset-0 w-full h-screen"
+              style={{
+                background: "linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.25) 40%, transparent 70%)",
+              }}
+            />
+
+            {/* Bottom-left aligned text */}
+            <div
+              className="fixed bottom-0 left-0 w-full"
+              style={{ transform: `translateY(${titleOffset * -0.5}px)` }}
+            >
+              <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 pb-20 sm:pb-24">
+                <div className="flex items-center gap-3 mb-4">
+                  <div
+                    className="w-10 h-10 rounded-full bg-primary/90 flex items-center justify-center"
+                  >
+                    <PawPrint className="w-5 h-5 text-primary-foreground" />
+                  </div>
+                  <span
+                    className="text-primary-foreground/70 uppercase tracking-widest"
+                    style={{ fontSize: "0.75rem", fontWeight: 600, letterSpacing: "0.15em" }}
+                  >
+                    Sobre mi
+                  </span>
+                </div>
                 <h1
                   className="text-primary-foreground mb-3"
                   style={{
-                    fontSize: "clamp(2rem, 5vw, 3.5rem)",
+                    fontSize: "clamp(2.5rem, 6vw, 4.5rem)",
                     fontWeight: 700,
-                    lineHeight: 1.15,
+                    lineHeight: 1.05,
+                    maxWidth: "640px",
                   }}
                 >
                   Hola, soy Stella
                 </h1>
                 <p
-                  className="text-primary-foreground/80"
-                  style={{ fontSize: "1.125rem", lineHeight: 1.7 }}
+                  className="text-primary-foreground/70"
+                  style={{
+                    fontSize: "clamp(1rem, 2vw, 1.25rem)",
+                    lineHeight: 1.6,
+                    maxWidth: "480px",
+                  }}
                 >
                   Y esta es la historia de por que cree AdoptaMe
                 </p>
@@ -153,8 +173,8 @@ export function SobreMiPage() {
             </div>
 
             {/* Bouncing arrow */}
-            <div className="fixed bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
-              <ArrowDown className="w-6 h-6 text-primary-foreground/60" />
+            <div className="fixed bottom-6 right-8 animate-bounce hidden sm:block">
+              <ArrowDown className="w-5 h-5 text-primary-foreground/40" />
             </div>
           </>
         )}
