@@ -470,19 +470,19 @@ export function AnimalDetailPage() {
                         Web
                       </a>
                     )}
+                    {rescuer.donacion && (
+                      <a
+                        href={rescuer.donacion}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-primary text-primary-foreground border border-primary rounded-lg hover:bg-background hover:text-primary transition-colors no-underline"
+                        style={{ fontSize: "0.8125rem" }}
+                      >
+                        <Heart className="w-3.5 h-3.5" />
+                        Apoyar a {rescuer.nombre.split(" ")[0]}
+                      </a>
+                    )}
                   </div>
-                  {rescuer.donacion && (
-                    <a
-                      href={rescuer.donacion}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-3 inline-flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground border border-primary rounded-xl hover:bg-background hover:text-primary transition-colors no-underline"
-                      style={{ fontSize: "0.8125rem", fontWeight: 500 }}
-                    >
-                      
-                      Apoyar a {rescuer.nombre.split(" ")[0]}
-                    </a>
-                  )}
                 </>
               ) : (
                 <div className="flex items-center gap-3">
