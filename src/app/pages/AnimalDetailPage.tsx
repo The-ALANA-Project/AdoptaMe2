@@ -423,7 +423,7 @@ export function AnimalDetailPage() {
 
           {/* Rescuer / caretaker profile */}
           {(rescuer || animal.contactoNombre) && (
-            <div className="mb-6 p-4 bg-primary/5 border border-primary/10 rounded-xl">
+            <div className="mb-6 p-4 bg-primary/5 border border-primary/10 hover:border-primary rounded-xl transition-colors">
               <p className="text-muted-foreground mb-2" style={{ fontSize: "0.75rem", fontWeight: 500, textTransform: "uppercase", letterSpacing: "0.05em" }}>
                 Bajo el cuidado de
               </p>
@@ -476,7 +476,7 @@ export function AnimalDetailPage() {
                       href={rescuer.donacion}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-3 inline-flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-xl hover:opacity-90 transition-opacity no-underline"
+                      className="mt-3 inline-flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground border border-primary rounded-xl hover:bg-background hover:text-primary transition-colors no-underline"
                       style={{ fontSize: "0.8125rem", fontWeight: 500 }}
                     >
                       <Heart className="w-4 h-4" />

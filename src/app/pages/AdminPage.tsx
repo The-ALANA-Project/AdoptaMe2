@@ -1057,7 +1057,7 @@ export function AdminPage() {
                         {r.donacion && (
                           <div>
                             <span className="text-muted-foreground block mb-1" style={{ fontSize: "0.75rem" }}>Enlace de donacion</span>
-                            <a href={r.donacion} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary text-primary-foreground rounded-lg no-underline hover:opacity-80" style={{ fontSize: "0.8125rem", fontWeight: 500 }}>
+                            <a href={r.donacion} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary text-primary-foreground border border-primary rounded-lg no-underline hover:bg-background hover:text-primary transition-colors" style={{ fontSize: "0.8125rem", fontWeight: 500 }}>
                               <Heart className="w-3.5 h-3.5" />
                               Apoyar a {r.nombre.split(" ")[0]}
                             </a>
