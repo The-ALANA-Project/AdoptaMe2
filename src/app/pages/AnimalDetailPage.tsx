@@ -712,7 +712,7 @@ export function AnimalDetailPage() {
                 {/* Section 4: Motivation */}
                 <div>
                   <div className="flex items-center gap-2 mb-2">
-                    <PawPrint className="w-4 h-4 text-primary" />
+                    
                     <h3 style={{ fontSize: "1rem", fontWeight: 600 }}>Tu motivacion</h3>
                   </div>
                   <div>
