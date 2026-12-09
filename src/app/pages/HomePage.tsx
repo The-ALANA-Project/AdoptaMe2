@@ -5,6 +5,7 @@ import { getAnimals } from "../data/api";
 import type { Animal } from "../data/types";
 import { AnimalCard } from "../components/AnimalCard";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
+import { SEO } from "../components/SEO";
 
 export function HomePage() {
   const [animals, setAnimals] = useState<Animal[]>([]);
@@ -40,6 +41,11 @@ export function HomePage() {
 
   return (
     <div>
+      <SEO
+        title="Inicio"
+        description="Encuentra a tu companero ideal. Plataforma comunitaria de adopcion animal en Peru. Perros y gatos rescatados buscan un hogar."
+        path="/"
+      />
       {/* Hero */}
       <section className="relative overflow-hidden">
         {/* Warm gradient background */}

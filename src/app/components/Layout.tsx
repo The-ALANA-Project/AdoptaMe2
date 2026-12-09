@@ -2,6 +2,7 @@ import { Outlet, useLocation } from "react-router";
 import { useEffect } from "react";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
+import { SEO } from "./SEO";
 
 export function Layout() {
   const { pathname } = useLocation();
@@ -12,6 +13,7 @@ export function Layout() {
 
   return (
     <div className="min-h-screen flex flex-col">
+      <SEO />
       <Navbar />
       <main className="flex-1">
         <Outlet />

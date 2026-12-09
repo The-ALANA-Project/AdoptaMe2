@@ -18,6 +18,7 @@ import { getAnimals, getAnimal, submitInquiry } from "../data/api";
 import type { Animal } from "../data/types";
 import { AnimalCard } from "../components/AnimalCard";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
+import { SEO } from "../components/SEO";
 
 // Social share icons as inline SVGs for reliability
 function TwitterIcon({ className }: { className?: string }) {
@@ -266,6 +267,12 @@ export function AnimalDetailPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-10">
+      <SEO
+        title={`${animal.nombre} busca hogar`}
+        description={`${animal.nombre} es un ${animal.especie.toLowerCase()} ${animal.raza.toLowerCase()}, ${animal.edad}, en ${animal.ubicacion}. Conocelo y dale un hogar.`}
+        path={`/animales/${animal.slug || animal.id}`}
+        image={animal.imagen}
+      />
       {/* Back */}
       <Link
         to="/animales"

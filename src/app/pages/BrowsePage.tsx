@@ -4,6 +4,7 @@ import { Link } from "react-router";
 import { getAnimals } from "../data/api";
 import type { Animal } from "../data/types";
 import { AnimalCard } from "../components/AnimalCard";
+import { SEO } from "../components/SEO";
 
 export function BrowsePage() {
   const [animals, setAnimals] = useState<Animal[]>([]);
@@ -53,6 +54,11 @@ export function BrowsePage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+      <SEO
+        title="Animales en adopcion"
+        description="Explora perros, gatos y otros animales rescatados disponibles para adopcion en Peru. Filtra por especie, tamano y sexo."
+        path="/animales"
+      />
       {/* Header */}
       <div className="mb-8">
         <h1 style={{ fontSize: "2rem", fontWeight: 600 }}>Animales en adopcion</h1>

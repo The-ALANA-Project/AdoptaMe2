@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Upload, PawPrint, CheckCircle2, Loader2, ImagePlus, X } from "lucide-react";
 import { Link } from "react-router";
 import { submitAnimal, uploadImage } from "../data/api";
+import { SEO } from "../components/SEO";
 
 export function SubmitAnimalPage() {
   const [submitted, setSubmitted] = useState(false);
@@ -139,6 +140,11 @@ export function SubmitAnimalPage() {
 
   return (
     <div className="max-w-2xl mx-auto px-4 sm:px-6 py-8 md:py-12">
+      <SEO
+        title="Publicar un animal"
+        description="Envia los datos de un animal rescatado para que la comunidad pueda adoptarlo. Sin cuentas, sin complicaciones."
+        path="/enviar"
+      />
       <div className="mb-8">
         <h1 style={{ fontSize: "2rem", fontWeight: 600 }}>Publicar un animal</h1>
         <p className="text-muted-foreground mt-1" style={{ fontSize: "1.0625rem" }}>
