@@ -1,9 +1,15 @@
 import { Link } from "react-router";
 import { ArrowLeft } from "lucide-react";
+import { SEO } from "../components/SEO";
 
 export function TerminosPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16">
+      <SEO
+        title="Terminos de Uso"
+        description="Terminos y condiciones de uso de AdoptaMe, plataforma comunitaria de adopcion animal en Peru."
+        path="/terminos"
+      />
       <Link
         to="/"
         className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground no-underline mb-8"

@@ -63,10 +63,10 @@ export function Navbar() {
               key={link.to}
               to={link.to}
               onClick={() => setMobileOpen(false)}
-              className={`block px-4 py-3 rounded-lg no-underline transition-colors ${
+              className={`block px-4 py-3 rounded-xl no-underline transition-colors ${
                 isActive(link.to)
-                  ? "bg-primary-foreground/20 text-primary-foreground"
-                  : "text-primary-foreground/70 hover:text-primary-foreground hover:bg-primary-foreground/10"
+                  ? "bg-background text-primary"
+                  : "text-primary-foreground/70 hover:text-primary hover:bg-background"
               }`}
             >
               {link.label}

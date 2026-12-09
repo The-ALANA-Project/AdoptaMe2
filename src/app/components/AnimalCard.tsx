@@ -58,7 +58,7 @@ export function AnimalCard({ animal }: { animal: Animal }) {
           </span>
           <span className="flex items-center gap-1">
             <Calendar className="w-3.5 h-3.5" />
-            {new Date(animal.fechaPublicacion).toLocaleDateString("es-MX", {
+            {new Date(animal.fechaPublicacion).toLocaleDateString("es-PE", {
               day: "numeric",
               month: "short",
             })}

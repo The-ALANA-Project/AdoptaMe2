@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import { projectId, publicAnonKey } from "/utils/supabase/info";
+import { SEO } from "../components/SEO";
 
 const HERO_IMG =
   "https://images.unsplash.com/photo-1768676758480-44e11e5c164a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx0aHJlZSUyMGRvZ3MlMjB0b2dldGhlciUyMG91dGRvb3JzJTIwZ29sZGVuJTIwbGlnaHR8ZW58MXx8fHwxNzcyNTkxNTgzfDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral";
@@ -95,6 +96,11 @@ export function SobreMiPage() {
 
   return (
     <div>
+      <SEO
+        title="Sobre mi"
+        description="Conoce a Stella, la creadora de AdoptaMe, y a Zeus, Apollon y Neptuna — los perros que inspiraron esta plataforma de adopcion animal en Peru."
+        path="/sobre-mi"
+      />
       {/* ===== Parallax Hero ===== */}
       <div className="relative h-[100vh] overflow-hidden" style={{ zIndex: 0 }}>
         {showHero && (

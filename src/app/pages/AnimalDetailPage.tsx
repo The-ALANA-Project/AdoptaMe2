@@ -53,51 +53,40 @@ function WhatsAppIcon({ className }: { className?: string }) {
   );
 }
 
-function useOGMeta(animal: Animal | null) {
-  useEffect(() => {
-    if (!animal) return;
+// --- JSON-LD structured data for animal profiles ---
+function AnimalJsonLd({ animal }: { animal: Animal }) {
+  const siteUrl = "https://adoptame.pe";
+  const profileUrl = `${siteUrl}/animales/${animal.slug || animal.id}`;
 
-    const siteUrl = window.location.origin;
-    const profileUrl = `${siteUrl}/animales/${animal.slug || animal.id}`;
-    const title = `${animal.nombre} busca hogar - AdoptaMe`;
-    const description = `${animal.nombre} es un ${animal.especie.toLowerCase()} ${animal.raza.toLowerCase()}, ${animal.edad}, en ${animal.ubicacion}. ${animal.descripcion.slice(0, 120)}...`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: animal.nombre,
+    description: `${animal.nombre} es un ${animal.especie.toLowerCase()} ${animal.raza.toLowerCase()}, ${animal.edad}, en ${animal.ubicacion}. ${animal.descripcion.slice(0, 200)}`,
+    image: animal.imagen,
+    url: profileUrl,
+    brand: {
+      "@type": "Organization",
+      name: "AdoptaMe",
+      url: siteUrl,
+    },
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "PEN",
+      availability: animal.adoptado
+        ? "https://schema.org/SoldOut"
+        : "https://schema.org/InStock",
+      url: profileUrl,
+    },
+  };
 
-    const metaTags: Record<string, string> = {
-      // Open Graph
-      "og:title": title,
-      "og:description": description,
-      "og:image": animal.imagen,
-      "og:url": profileUrl,
-      "og:type": "website",
-      "og:site_name": "AdoptaMe",
-      // Twitter Card
-      "twitter:card": "summary_large_image",
-      "twitter:title": title,
-      "twitter:description": description,
-      "twitter:image": animal.imagen,
-    };
-
-    const createdTags: HTMLMetaElement[] = [];
-
-    Object.entries(metaTags).forEach(([key, value]) => {
-      const attr = key.startsWith("twitter:") ? "name" : "property";
-      let tag = document.querySelector(`meta[${attr}="${key}"]`) as HTMLMetaElement | null;
-      if (!tag) {
-        tag = document.createElement("meta");
-        tag.setAttribute(attr, key);
-        document.head.appendChild(tag);
-        createdTags.push(tag);
-      }
-      tag.setAttribute("content", value);
-    });
-
-    document.title = title;
-
-    return () => {
-      createdTags.forEach((tag) => tag.remove());
-      document.title = "AdoptaMe";
-    };
-  }, [animal]);
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+    />
+  );
 }
 
 export function AnimalDetailPage() {
@@ -123,9 +112,6 @@ export function AnimalDetailPage() {
     telefono: "",
     mensaje: "",
   });
-
-  // Set OG meta tags
-  useOGMeta(animal);
 
   useEffect(() => {
     if (!id) return;
@@ -273,6 +259,7 @@ export function AnimalDetailPage() {
         path={`/animales/${animal.slug || animal.id}`}
         image={animal.imagen}
       />
+      <AnimalJsonLd animal={animal} />
       {/* Back */}
       <Link
         to="/animales"

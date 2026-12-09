@@ -1,9 +1,15 @@
 import { Link } from "react-router";
 import { Home, Search } from "lucide-react";
+import { SEO } from "../components/SEO";
 
 export function NotFoundPage() {
   return (
     <div className="min-h-[60vh] flex items-center justify-center px-4 py-16">
+      <SEO
+        title="Pagina no encontrada"
+        description="La pagina que buscas no existe o fue movida."
+        path="/404"
+      />
       <div className="text-center max-w-md">
         <p className="text-7xl font-bold text-primary mb-4">404</p>
         <h1 className="text-2xl font-bold text-foreground mb-3">

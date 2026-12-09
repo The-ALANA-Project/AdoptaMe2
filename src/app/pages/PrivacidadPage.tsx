@@ -1,9 +1,15 @@
 import { Link } from "react-router";
 import { ArrowLeft } from "lucide-react";
+import { SEO } from "../components/SEO";
 
 export function PrivacidadPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16">
+      <SEO
+        title="Politica de Privacidad"
+        description="Conoce como AdoptaMe protege tu informacion personal. No creamos cuentas, no usamos cookies de rastreo."
+        path="/privacidad"
+      />
       <Link
         to="/"
         className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground no-underline mb-8"
