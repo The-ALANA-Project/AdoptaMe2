@@ -114,6 +114,8 @@ export function AnimalDetailPage() {
     nombre: "",
     email: "",
     telefono: "",
+    tipoDocumento: "",
+    numeroDocumento: "",
     linkedin: "",
     facebook: "",
     instagram: "",
@@ -230,6 +232,8 @@ export function AnimalDetailPage() {
         nombre: inquiry.nombre,
         email: inquiry.email,
         telefono: inquiry.telefono,
+        tipoDocumento: inquiry.tipoDocumento,
+        numeroDocumento: inquiry.numeroDocumento,
         linkedin: inquiry.linkedin,
         facebook: inquiry.facebook,
         instagram: inquiry.instagram,
@@ -595,6 +599,34 @@ export function AnimalDetailPage() {
                         className={inputClass}
                       />
                     </div>
+                    <div>
+                      <label className="block mb-1.5" style={{ fontSize: "0.875rem" }}>
+                        Tipo de documento
+                      </label>
+                      <select
+                        value={inquiry.tipoDocumento}
+                        onChange={(e) => setInquiry((p) => ({ ...p, tipoDocumento: e.target.value }))}
+                        className={inputClass}
+                      >
+                        <option value="">Seleccionar...</option>
+                        <option value="DNI">DNI</option>
+                        <option value="CE">CE (Carnet de Extranjeria)</option>
+                      </select>
+                    </div>
+                    {inquiry.tipoDocumento && (
+                      <div>
+                        <label className="block mb-1.5" style={{ fontSize: "0.875rem" }}>
+                          Numero de {inquiry.tipoDocumento}
+                        </label>
+                        <input
+                          type="text"
+                          placeholder={inquiry.tipoDocumento === "DNI" ? "12345678" : "001234567890"}
+                          value={inquiry.numeroDocumento}
+                          onChange={(e) => setInquiry((p) => ({ ...p, numeroDocumento: e.target.value }))}
+                          className={inputClass}
+                        />
+                      </div>
+                    )}
                   </div>
                 </div>
 
