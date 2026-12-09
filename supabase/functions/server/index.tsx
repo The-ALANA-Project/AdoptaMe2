@@ -444,6 +444,24 @@ app.post("/make-server-ba60542a/admin/reject/:id", async (c) => {
   }
 });
 
+// PUT /admin/submissions/:id — edit a pending submission
+app.put("/make-server-ba60542a/admin/submissions/:id", async (c) => {
+  if (!isAdmin(c)) return c.json({ error: "No autorizado" }, 401);
+  try {
+    const subId = c.req.param("id");
+    const existing = await kv.get(`submission:${subId}`);
+    if (!existing) return c.json({ error: "Envio no encontrado" }, 404);
+
+    const updates = await c.req.json();
+    const updated = { ...existing, ...updates, id: existing.id, fechaEnvio: existing.fechaEnvio, estado: existing.estado };
+    await kv.set(`submission:${subId}`, updated);
+    return c.json({ message: "Envio actualizado", submission: updated });
+  } catch (err) {
+    console.log(`Error updating submission: ${err}`);
+    return c.json({ error: `Error al actualizar envio: ${err}` }, 500);
+  }
+});
+
 // DELETE /admin/animals/:id
 app.delete("/make-server-ba60542a/admin/animals/:id", async (c) => {
   if (!isAdmin(c)) return c.json({ error: "No autorizado" }, 401);
@@ -472,6 +490,29 @@ app.post("/make-server-ba60542a/admin/animals/:id/toggle-adopted", async (c) => 
   } catch (err) {
     console.log(`Error toggling adopted status: ${err}`);
     return c.json({ error: `Error al cambiar estado: ${err}` }, 500);
+  }
+});
+
+// PUT /admin/animals/:id — edit a published animal
+app.put("/make-server-ba60542a/admin/animals/:id", async (c) => {
+  if (!isAdmin(c)) return c.json({ error: "No autorizado" }, 401);
+  try {
+    const animalId = c.req.param("id");
+    const existing = await kv.get(`animal:${animalId}`);
+    if (!existing) return c.json({ error: "Animal no encontrado" }, 404);
+
+    const updates = await c.req.json();
+    // Regenerate slug if name changed
+    let slug = existing.slug;
+    if (updates.nombre && updates.nombre !== existing.nombre) {
+      slug = await generateUniqueSlug(updates.nombre);
+    }
+    const updated = { ...existing, ...updates, id: existing.id, slug, fechaPublicacion: existing.fechaPublicacion };
+    await kv.set(`animal:${animalId}`, updated);
+    return c.json({ message: "Animal actualizado", animal: updated });
+  } catch (err) {
+    console.log(`Error updating animal: ${err}`);
+    return c.json({ error: `Error al actualizar animal: ${err}` }, 500);
   }
 });
 

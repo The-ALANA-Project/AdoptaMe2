@@ -15,6 +15,7 @@ import {
   Phone,
   Globe,
   User,
+  Pencil,
 } from "lucide-react";
 import {
   adminGetSubmissions,
@@ -27,8 +28,11 @@ import {
   adminSeed,
   adminSeedPending,
   adminToggleAdopted,
+  adminUpdateSubmission,
+  adminUpdateAnimal,
 } from "../data/api";
 import type { Animal, Submission } from "../data/types";
+import { AdminEditModal } from "../components/AdminEditModal";
 
 interface Inquiry {
   id: string;
@@ -56,6 +60,7 @@ export function AdminPage() {
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [seedMsg, setSeedMsg] = useState("");
   const hasAutoSeeded = useRef(false);
+  const [editItem, setEditItem] = useState<{ item: any; type: "submission" | "animal" } | null>(null);
 
   const loadData = useCallback(async () => {
     setLoading(true);
@@ -201,6 +206,30 @@ export function AdminPage() {
       await loadData();
     } catch (err) {
       console.error("Error toggling adopted:", err);
+    } finally {
+      setActionLoading(null);
+    }
+  };
+
+  const handleUpdateSubmission = async (id: string, updatedData: Partial<Submission>) => {
+    setActionLoading(id);
+    try {
+      await adminUpdateSubmission(password, id, updatedData);
+      await loadData();
+    } catch (err) {
+      console.error("Error updating submission:", err);
+    } finally {
+      setActionLoading(null);
+    }
+  };
+
+  const handleUpdateAnimal = async (id: string, updatedData: Partial<Animal>) => {
+    setActionLoading(id);
+    try {
+      await adminUpdateAnimal(password, id, updatedData);
+      await loadData();
+    } catch (err) {
+      console.error("Error updating animal:", err);
     } finally {
       setActionLoading(null);
     }
@@ -384,6 +413,9 @@ export function AdminPage() {
                       <>
                         <button onClick={(e) => { e.stopPropagation(); handleApprove(sub.id); }} className="p-2 text-primary hover:bg-secondary rounded-lg transition-colors" title="Aprobar">
                           <CheckCircle2 className="w-5 h-5" />
+                        </button>
+                        <button onClick={(e) => { e.stopPropagation(); setEditItem({ item: sub, type: "submission" }); }} className="p-2 text-muted-foreground hover:text-foreground hover:bg-muted rounded-lg transition-colors" title="Editar">
+                          <Pencil className="w-4 h-4" />
                         </button>
                         <button onClick={(e) => { e.stopPropagation(); handleReject(sub.id); }} className="p-2 text-destructive hover:bg-destructive/10 rounded-lg transition-colors" title="Rechazar">
                           <XCircle className="w-5 h-5" />
@@ -598,6 +630,13 @@ export function AdminPage() {
                   >
                     <Heart className={`w-4 h-4 ${animal.adoptado ? "fill-primary" : ""}`} />
                   </button>
+                  <button
+                    onClick={() => setEditItem({ item: animal, type: "animal" })}
+                    className="p-2 text-muted-foreground hover:text-foreground hover:bg-muted rounded-lg transition-colors"
+                    title="Editar"
+                  >
+                    <Pencil className="w-4 h-4" />
+                  </button>
                   <a href={`/animales/${animal.slug || animal.id}`} target="_blank" rel="noopener noreferrer" className="p-2 text-muted-foreground hover:text-foreground hover:bg-muted rounded-lg transition-colors" title="Ver publicacion">
                     <Eye className="w-4 h-4" />
                   </a>
@@ -613,6 +652,23 @@ export function AdminPage() {
             ))}
           </div>
         )
+      )}
+
+      {/* Edit Modal */}
+      {editItem && (
+        <AdminEditModal
+          item={editItem.item}
+          type={editItem.type}
+          onSave={async (updates) => {
+            if (editItem.type === "submission") {
+              await handleUpdateSubmission(editItem.item.id, updates);
+            } else {
+              await handleUpdateAnimal(editItem.item.id, updates);
+            }
+            setEditItem(null);
+          }}
+          onClose={() => setEditItem(null)}
+        />
       )}
     </div>
   );

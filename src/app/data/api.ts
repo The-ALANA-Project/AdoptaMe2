@@ -149,3 +149,19 @@ export async function adminToggleAdopted(password: string, id: string) {
     headers: adminHeaders(password),
   });
 }
+
+export async function adminUpdateSubmission(password: string, id: string, updates: Record<string, any>) {
+  return request(`/admin/submissions/${id}`, {
+    method: "PUT",
+    headers: adminHeaders(password),
+    body: JSON.stringify(updates),
+  });
+}
+
+export async function adminUpdateAnimal(password: string, id: string, updates: Record<string, any>) {
+  return request(`/admin/animals/${id}`, {
+    method: "PUT",
+    headers: adminHeaders(password),
+    body: JSON.stringify(updates),
+  });
+}
