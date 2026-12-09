@@ -35,7 +35,12 @@ export function AdoptionSuccessPreviewPage() {
           </p>
         </div>
 
-        {/* ===== Section 1: Sidebar success card ===== */}
+        {/* ===== Section 1: Sidebar success card — REMOVED ===== */}
+        {/* Decided this was redundant — the full-width success section below
+            already confirms the submission, shows the email, and offers CTAs.
+            Having a second smaller notification in the sidebar was overkill. */}
+
+        {/* ===== Section 2: Full-width — Seccion de exito principal ===== */}
         <div className="mb-12">
           <div className="flex items-center gap-2 mb-4">
             <span
@@ -43,51 +48,6 @@ export function AdoptionSuccessPreviewPage() {
               style={{ fontSize: "0.75rem", fontWeight: 500 }}
             >
               1
-            </span>
-            <h2 style={{ fontSize: "1rem", fontWeight: 600 }}>
-              Sidebar — Tarjeta de confirmacion
-            </h2>
-          </div>
-          <p
-            className="text-muted-foreground mb-4"
-            style={{ fontSize: "0.8125rem", lineHeight: 1.6 }}
-          >
-            Reemplaza el boton "Quiero adoptar" en la barra lateral derecha
-            del perfil del animal.
-          </p>
-
-          {/* Simulated sidebar container */}
-          <div
-            className="rounded-2xl border border-border overflow-hidden"
-            style={{ boxShadow: "0 4px 24px rgba(0,0,0,0.06)" }}
-          >
-            <div className="bg-background p-6 sm:p-8 flex justify-center">
-              <div style={{ width: "100%", maxWidth: "340px" }}>
-                <div className="p-6 bg-secondary border border-border rounded-2xl text-center">
-                  <CheckCircle2 className="w-8 h-8 text-primary mx-auto mb-3" />
-                  <h3 className="mb-1" style={{ fontSize: "1.125rem" }}>
-                    Solicitud enviada
-                  </h3>
-                  <p
-                    className="text-muted-foreground"
-                    style={{ fontSize: "0.875rem", lineHeight: 1.6 }}
-                  >
-                    Revisa tu correo — te enviamos una confirmacion.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* ===== Section 2: Full-width success state ===== */}
-        <div className="mb-12">
-          <div className="flex items-center gap-2 mb-4">
-            <span
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-coral-tint text-primary"
-              style={{ fontSize: "0.75rem", fontWeight: 500 }}
-            >
-              2
             </span>
             <h2 style={{ fontSize: "1rem", fontWeight: 600 }}>
               Full-width — Seccion de exito principal
