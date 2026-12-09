@@ -273,12 +273,13 @@ export function AdminPage() {
   };
 
   const handleUpdateRescuer = async () => {
-    if (!editingRescuer) return;
+    if (!editingRescuer || !rescuerForm) return;
     setActionLoading("rescuer");
     try {
-      await adminUpdateRescuer(password, editingRescuer.id, editingRescuer);
+      await adminUpdateRescuer(password, editingRescuer.id, rescuerForm);
       await loadData();
       setEditingRescuer(null);
+      setRescuerForm(null);
     } catch (err) {
       console.error("Error updating rescuer:", err);
     } finally {
@@ -449,7 +450,7 @@ export function AdminPage() {
           }`}
           style={{ fontSize: "0.875rem", fontWeight: 500 }}
         >
-          Rescatadores ({rescuers.length})
+          Rescatistas ({rescuers.length})
         </button>
       </div>
 
