@@ -53,7 +53,7 @@ export function AdminPage() {
   const [authenticated, setAuthenticated] = useState(false);
   const [authError, setAuthError] = useState("");
 
-  const [tab, setTab] = useState<"submissions" | "animals" | "inquiries" | "seguimiento" | "rescuers">("animals");
+  const [tab, setTab] = useState<"submissions" | "animals" | "inquiries" | "seguimiento" | "adoptados" | "rescuers">("animals");
   const [submissions, setSubmissions] = useState<Submission[]>([]);
   const [animals, setAnimals] = useState<Animal[]>([]);
   const [inquiries, setInquiries] = useState<Inquiry[]>([]);
@@ -356,6 +356,17 @@ export function AdminPage() {
           style={{ fontSize: "0.875rem", fontWeight: 500 }}
         >
           Publicados ({animals.filter((a) => !a.adoptado).length})
+        </button>
+        <button
+          onClick={() => setTab("adoptados")}
+          className={`px-5 py-2.5 rounded-lg transition-colors ${
+            tab === "adoptados"
+              ? "bg-background text-foreground shadow-sm"
+              : "text-muted-foreground hover:text-foreground"
+          }`}
+          style={{ fontSize: "0.875rem", fontWeight: 500 }}
+        >
+          Adoptados ({animals.filter((a) => a.adoptado).length})
         </button>
         <button
           onClick={() => setTab("seguimiento")}
@@ -732,6 +743,96 @@ export function AdminPage() {
             ))}
           </div>
         )
+      ) : tab === "adoptados" ? (
+        /* ===== Adoptados tab (Success Archive) ===== */
+        (() => {
+          const adoptedAnimals = animals.filter((a) => a.adoptado);
+          return adoptedAnimals.length === 0 ? (
+            <div className="text-center py-16 bg-card border border-border rounded-2xl">
+              <Heart className="w-10 h-10 text-muted-foreground mx-auto mb-3" />
+              <h3 className="mb-1">No hay animales adoptados aun</h3>
+              <p className="text-muted-foreground" style={{ fontSize: "0.875rem" }}>
+                Cuando marques un animal como adoptado, aparecera aqui
+              </p>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {adoptedAnimals.map((animal) => {
+                const seg = seguimientos.find(s => s.animalId === animal.id);
+                return (
+                  <div key={animal.id} className="flex items-center justify-between p-4 bg-card border border-border rounded-xl hover:border-primary transition-colors">
+                    <div className="flex items-center gap-4">
+                      {animal.imagen && (
+                        <div className="relative">
+                          <img src={animal.imagen} alt={animal.nombre} className="w-12 h-12 rounded-lg object-cover" />
+                          <div className="absolute -top-1 -right-1 w-5 h-5 bg-primary rounded-full flex items-center justify-center">
+                            <CheckCircle2 className="w-3 h-3 text-primary-foreground" />
+                          </div>
+                        </div>
+                      )}
+                      <div>
+                        <p style={{ fontWeight: 500 }}>
+                          {animal.nombre}
+                          <span className="px-2 py-0.5 bg-secondary text-primary rounded text-xs ml-2" style={{ fontWeight: 500 }}>
+                            Adoptado
+                          </span>
+                          <span className="text-muted-foreground" style={{ fontWeight: 400, fontSize: "0.875rem" }}>
+                            {" "}— {animal.especie} · {animal.ubicacion}
+                          </span>
+                        </p>
+                        <p className="text-muted-foreground" style={{ fontSize: "0.8125rem" }}>
+                          Publicado: {new Date(animal.fechaPublicacion).toLocaleDateString("es-PE")}
+                          {seg && (
+                            <>
+                              {" · "}Adoptado por: <span className="text-primary" style={{ fontWeight: 500 }}>{seg.adoptanteNombre}</span>
+                            </>
+                          )}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={() => handleToggleAdopted(animal.id)}
+                        disabled={actionLoading === animal.id}
+                        className="p-2 text-primary hover:bg-secondary rounded-lg transition-colors"
+                        title="Marcar como disponible"
+                      >
+                        <Heart className="w-4 h-4 fill-primary" />
+                      </button>
+                      <button
+                        onClick={() => setEditItem({ item: animal, type: "animal" })}
+                        className="p-2 text-muted-foreground hover:text-foreground hover:bg-muted rounded-lg transition-colors"
+                        title="Editar"
+                      >
+                        <Pencil className="w-4 h-4" />
+                      </button>
+                      <a href={`/animales/${animal.slug || animal.id}`} target="_blank" rel="noopener noreferrer" className="p-2 text-muted-foreground hover:text-foreground hover:bg-muted rounded-lg transition-colors" title="Ver publicacion">
+                        <Eye className="w-4 h-4" />
+                      </a>
+                      {seg && (
+                        <button
+                          onClick={() => { setTab("seguimiento"); setExpandedId(seg.id); }}
+                          className="px-3 py-1.5 bg-primary/10 text-primary rounded-lg hover:bg-primary/20 transition-colors"
+                          style={{ fontSize: "0.75rem", fontWeight: 500 }}
+                          title="Ver seguimiento"
+                        >
+                          Ver seguimiento
+                        </button>
+                      )}
+                      {actionLoading === animal.id ? (
+                        <Loader2 className="w-4 h-4 animate-spin text-muted-foreground" />
+                      ) : (
+                        <button onClick={() => handleDelete(animal.id)} className="p-2 text-destructive hover:bg-destructive/10 rounded-lg transition-colors" title="Eliminar">
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          );
+        })()
       ) : tab === "seguimiento" ? (
         /* ===== Seguimiento tab ===== */
         seguimientos.length === 0 ? (
