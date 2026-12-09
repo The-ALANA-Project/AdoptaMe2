@@ -218,7 +218,7 @@ export function AdminPage() {
         />
 
         {/* Login form overlay */}
-        <div className="relative z-10 px-6 sm:px-12 lg:px-20 py-10 w-full">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
           <div className="max-w-sm bg-background/90 backdrop-blur-md border border-border rounded-2xl p-8 shadow-lg">
             <h1 style={{ fontSize: "1.5rem", fontWeight: 600 }}>Panel de administracion</h1>
             <p className="text-muted-foreground mt-2 mb-8" style={{ fontSize: "0.9375rem" }}>
