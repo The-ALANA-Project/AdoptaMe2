@@ -590,7 +590,7 @@ export function AnimalDetailPage() {
               className="w-full flex items-center justify-center gap-2 px-6 py-4 bg-primary text-primary-foreground border border-primary rounded-xl hover:bg-background hover:text-primary transition-colors"
               style={{ fontWeight: 500, fontSize: "1.0625rem" }}
             >
-              <Heart className="w-5 h-5" />
+              
               Quiero adoptar a {animal.nombre}
             </button>
           )}
