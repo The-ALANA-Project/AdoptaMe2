@@ -165,13 +165,14 @@ export function SobreMiPage() {
                 >
                   Y el es la razon por la que todo esto empezo
                 </p>
+                {/* Bouncing arrow below text */}
+                <div className="mt-6 animate-bounce">
+                  <ArrowDown className="w-6 h-6 text-primary-foreground/80" />
+                </div>
               </div>
             </div>
 
-            {/* Bouncing arrow */}
-            <div className="fixed bottom-6 right-8 animate-bounce hidden sm:block">
-              <ArrowDown className="w-5 h-5 text-primary-foreground/40" />
-            </div>
+            {/* ... remove old bouncing arrow ... */}
           </>
         )}
       </div>
