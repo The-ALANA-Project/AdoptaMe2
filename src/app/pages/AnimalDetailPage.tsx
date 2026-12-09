@@ -1053,7 +1053,7 @@ export function AnimalDetailPage() {
                 </p>
               </div>
 
-              <div className="flex flex-col sm:flex-row gap-3 justify-center">
+              <div className="flex flex-col sm:flex-row gap-3">
                 <Link
                   to="/animales"
                   className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-xl no-underline hover:opacity-90 transition-opacity"

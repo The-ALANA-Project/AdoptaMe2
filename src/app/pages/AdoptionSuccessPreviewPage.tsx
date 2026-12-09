@@ -71,17 +71,15 @@ export function AdoptionSuccessPreviewPage() {
               <div id="adoption-form" className="scroll-mt-24">
                 <div className="p-8 sm:p-12 lg:p-16 bg-card border border-border rounded-2xl text-center">
                   <div className="max-w-lg mx-auto">
-                    <div className="w-16 h-16 bg-secondary rounded-full flex items-center justify-center mx-auto mb-6">
-                      <Heart className="w-8 h-8 text-primary" />
-                    </div>
+                    
                     <h2
                       style={{ fontSize: "1.75rem", fontWeight: 600 }}
-                      className="mb-3"
+                      className="mb-3 text-left"
                     >
                       Tu solicitud fue enviada
                     </h2>
                     <p
-                      className="text-muted-foreground mb-6"
+                      className="text-muted-foreground mb-6 text-left"
                       style={{ fontSize: "1rem", lineHeight: 1.7 }}
                     >
                       Gracias por tu interes en adoptar a{" "}
@@ -102,7 +100,7 @@ export function AdoptionSuccessPreviewPage() {
                       </p>
                     </div>
 
-                    <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                    <div className="flex flex-col sm:flex-row gap-3">
                       <Link
                         to="/animales"
                         className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-xl no-underline hover:opacity-90 transition-opacity"
