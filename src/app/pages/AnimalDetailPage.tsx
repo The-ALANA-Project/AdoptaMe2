@@ -628,20 +628,7 @@ export function AnimalDetailPage() {
                 Ver otros animales
               </Link>
             </div>
-          ) : inquirySubmitted ? (
-            <div className="p-6 bg-secondary border border-border rounded-2xl text-center">
-              <CheckCircle2 className="w-8 h-8 text-primary mx-auto mb-3" />
-              <h3 className="mb-1" style={{ fontSize: "1.125rem" }}>
-                Solicitud enviada
-              </h3>
-              <p
-                className="text-muted-foreground"
-                style={{ fontSize: "0.875rem", lineHeight: 1.6 }}
-              >
-                Revisa tu correo — te enviamos una confirmacion.
-              </p>
-            </div>
-          ) : (
+          ) : inquirySubmitted ? null : (
             <button
               onClick={() => {
                 setShowForm(true);
