@@ -33,6 +33,8 @@ The platform is admin-curated with no user accounts required — keeping it simp
 - **SEO & social sharing** — Dynamic OG meta tags with server-rendered HTML for social crawlers, dynamic OG image generation (1200x630 branded cards with animal photo, name, location)
 - **Slug-based URLs** — Clean, shareable URLs for each animal (e.g., `/animales/pelusa`)
 - **Fully responsive** — Mobile-first design with warm coral color palette
+- **Google Analytics with cookie consent** — Consent-gated GA4 integration compliant with Peru's Ley 29733; analytics scripts only load after user accepts via a minimal bottom banner, choice persisted in localStorage
+- **SEO infrastructure** — Dynamic XML sitemap, robots.txt blocking `/admin`, JSON-LD structured data (Organization, WebSite, CollectionPage, BreadcrumbList, individual animal schemas), geo meta tags for Peru
 
 ### Tech Stack
 
@@ -100,6 +102,8 @@ La plataforma es curada por un administrador y no requiere cuentas de usuario �
 - **SEO y compartir en redes** — Meta tags OG dinamicos con HTML renderizado en servidor para crawlers sociales, generacion dinamica de imagenes OG (tarjetas de 1200x630 con foto del animal, nombre, ubicacion y marca AdoptaMe)
 - **URLs basadas en slug** — URLs limpias y compartibles para cada animal (ej: `/animales/pelusa`)
 - **Totalmente responsivo** — Diseno mobile-first con paleta de colores coral calido
+- **Google Analytics con consentimiento de cookies** — Integracion GA4 con consentimiento conforme a la Ley 29733 del Peru; los scripts de analitica solo se cargan si el usuario acepta a traves de un banner minimo en la parte inferior, la eleccion se guarda en localStorage
+- **Infraestructura SEO** — Sitemap XML dinamico, robots.txt bloqueando `/admin`, datos estructurados JSON-LD (Organization, WebSite, CollectionPage, BreadcrumbList, esquemas individuales por animal), meta tags geograficos para Peru
 
 ### Stack Tecnologico
 
