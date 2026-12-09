@@ -76,7 +76,7 @@ export async function submitInquiry(inquiry: {
 
 // --- Image Upload ---
 // WhatsApp skips link-preview images above ~300KB, so downscale before upload.
-async function compressImage(file: File, maxSide = 1200, quality = 0.8): Promise<File> {
+export async function compressImage(file: File, maxSide = 1200, quality = 0.8): Promise<File> {
   try {
     if (!file.type.startsWith("image/") || file.type === "image/gif") return file;
     const bmp = await createImageBitmap(file);
