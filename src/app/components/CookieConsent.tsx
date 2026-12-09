@@ -85,7 +85,7 @@ export function CookieConsent() {
           </button>
           <button
             onClick={handleAccept}
-            className="px-4 py-1.5 bg-primary text-primary-foreground rounded-lg hover:opacity-90 transition-opacity"
+            className="px-4 py-1.5 bg-primary text-primary-foreground rounded-lg border border-primary hover:bg-background hover:text-primary transition-colors"
             style={{ fontSize: "0.8125rem", fontWeight: 500 }}
           >
             Aceptar
