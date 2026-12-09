@@ -595,7 +595,7 @@ export function AnimalDetailPage() {
                 {/* Section 2: Social profiles */}
                 <div>
                   <div className="flex items-center gap-2 mb-2">
-                    <Linkedin className="w-4 h-4 text-primary" />
+                    
                     <h3 style={{ fontSize: "1rem", fontWeight: 600 }}>Tus redes sociales</h3>
                   </div>
                   <p className="text-muted-foreground mb-4" style={{ fontSize: "0.8125rem", lineHeight: 1.5 }}>
