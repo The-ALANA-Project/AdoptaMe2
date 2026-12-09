@@ -108,5 +108,7 @@ export interface Rescuer {
   web: string;
   email: string;
   whatsapp: string;
+  donacion: string;
+  donacionLabel: string;
   fechaCreacion: string;
 }

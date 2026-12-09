@@ -457,6 +457,18 @@ export function SobreMiPage() {
                           </a>
                         )}
                       </div>
+                      {(braelia?.donacion || "https://www.paypal.me/misrescataditos") && (
+                        <a
+                          href={braelia?.donacion || "https://www.paypal.me/misrescataditos"}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-xl hover:opacity-90 transition-opacity no-underline"
+                          style={{ fontSize: "0.8125rem", fontWeight: 500 }}
+                        >
+                          <Heart className="w-4 h-4" />
+                          Apoyar a Braelia{braelia?.donacionLabel ? ` (${braelia.donacionLabel})` : " (PayPal)"}
+                        </a>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -491,6 +503,51 @@ export function SobreMiPage() {
                   animales que mas lo necesitan.
                 </p>
               </div>
+            </div>
+
+            {/* ===== Apoya a AdoptaMe ===== */}
+            <div
+              className="mb-16 p-8 rounded-3xl border border-primary/20"
+              style={{
+                background: "linear-gradient(135deg, #FEF2ED 0%, #FFFAF7 100%)",
+              }}
+            >
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
+                  <Heart className="w-5 h-5 text-primary" />
+                </div>
+                <h3
+                  className="text-foreground"
+                  style={{ fontSize: "1.25rem", fontWeight: 600 }}
+                >
+                  Apoya a AdoptaMe
+                </h3>
+              </div>
+              <p
+                className="text-muted-foreground mb-4"
+                style={{ fontSize: "0.9375rem", lineHeight: 1.7 }}
+              >
+                Mantener esta plataforma tiene costos reales: el dominio adoptame.pe, hosting,
+                servicios de backend, almacenamiento de imagenes, envio de correos, y muchas horas
+                de desarrollo y administracion. Si AdoptaMe te parece util y quieres que siga
+                creciendo, cualquier aporte ayuda enormemente.
+              </p>
+              <a
+                href="https://ko-fi.com/stellaachenbach"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-primary-foreground rounded-xl hover:opacity-90 transition-opacity no-underline"
+                style={{ fontSize: "0.9375rem", fontWeight: 500 }}
+              >
+                <Heart className="w-4 h-4" />
+                Invitame un cafe en Ko-fi
+              </a>
+              <p
+                className="text-muted-foreground mt-3"
+                style={{ fontSize: "0.75rem", lineHeight: 1.5 }}
+              >
+                100% de los aportes se destinan a mantener y mejorar la plataforma.
+              </p>
             </div>
 
             {/* ===== Contact form ===== */}

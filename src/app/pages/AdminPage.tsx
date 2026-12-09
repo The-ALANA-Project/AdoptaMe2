@@ -990,7 +990,7 @@ export function AdminPage() {
               Seed Braelia
             </button>
             <button
-              onClick={() => { setEditingRescuer(null); setRescuerForm({ nombre: "", foto: "", bio: "", facebook: "", instagram: "", tiktok: "", web: "", email: "", whatsapp: "" }); }}
+              onClick={() => { setEditingRescuer(null); setRescuerForm({ nombre: "", foto: "", bio: "", facebook: "", instagram: "", tiktok: "", web: "", email: "", whatsapp: "", donacion: "", donacionLabel: "" }); }}
               className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-xl hover:opacity-90 transition-opacity"
               style={{ fontSize: "0.875rem" }}
             >
@@ -1259,6 +1259,8 @@ export function AdminPage() {
                 { key: "web", label: "Sitio web", type: "text", placeholder: "https://..." },
                 { key: "email", label: "Email de contacto", type: "email" },
                 { key: "whatsapp", label: "WhatsApp", type: "text", placeholder: "+51..." },
+                { key: "donacion", label: "Enlace de donacion", type: "text", placeholder: "https://www.paypal.me/..." },
+                { key: "donacionLabel", label: "Etiqueta del enlace (ej: PayPal, Yape)", type: "text", placeholder: "PayPal" },
               ].map(({ key, label, type, placeholder }) => (
                 <div key={key}>
                   <label className="block mb-1.5" style={{ fontSize: "0.875rem", fontWeight: 500 }}>{label}</label>

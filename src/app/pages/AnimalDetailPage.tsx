@@ -471,6 +471,18 @@ export function AnimalDetailPage() {
                       </a>
                     )}
                   </div>
+                  {rescuer.donacion && (
+                    <a
+                      href={rescuer.donacion}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 inline-flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-xl hover:opacity-90 transition-opacity no-underline"
+                      style={{ fontSize: "0.8125rem", fontWeight: 500 }}
+                    >
+                      <Heart className="w-4 h-4" />
+                      Apoyar a {rescuer.nombre.split(" ")[0]}{rescuer.donacionLabel ? ` (${rescuer.donacionLabel})` : ""}
+                    </a>
+                  )}
                 </>
               ) : (
                 <div className="flex items-center gap-3">
