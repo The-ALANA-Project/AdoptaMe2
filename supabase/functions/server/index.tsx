@@ -394,7 +394,7 @@ app.post("/make-server-ba60542a/submissions", async (c) => {
 app.post("/make-server-ba60542a/inquiries", async (c) => {
   try {
     const body = await c.req.json();
-    const { animalId, animalNombre, nombre, email, telefono, linkedin, facebook, instagram, vivienda, otrasMascotas, experiencia, mensaje } = body;
+    const { animalId, animalNombre, nombre, email, telefono, linkedin, facebook, instagram, vivienda, otrasMascotas, experiencia, mensaje, seguimiento } = body;
 
     if (!animalId || !nombre || !mensaje) {
       return c.json({ error: "Faltan campos requeridos." }, 400);
@@ -419,6 +419,7 @@ app.post("/make-server-ba60542a/inquiries", async (c) => {
       otrasMascotas: otrasMascotas || "",
       experiencia: experiencia || "",
       mensaje,
+      seguimiento: !!seguimiento,
       fechaEnvio: new Date().toISOString(),
       estado: "pendiente",
     };
@@ -447,6 +448,10 @@ app.post("/make-server-ba60542a/inquiries", async (c) => {
       </ul>
       <p><strong>Por que quiere adoptar:</strong></p>
       <blockquote style="border-left: 3px solid #E2664A; padding-left: 12px; color: #333;">${mensaje}</blockquote>
+      <h3>Compromisos</h3>
+      <ul>
+        <li><strong>Seguimiento post-adopcion:</strong> ${seguimiento ? "✅ Aceptado" : "❌ No aceptado"}</li>
+      </ul>
       <p>Revisa la solicitud en el panel de administracion de AdoptaMe.</p>
     `;
     await sendEmailNotification(subject, htmlBody);

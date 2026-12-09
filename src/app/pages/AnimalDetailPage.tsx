@@ -237,6 +237,7 @@ export function AnimalDetailPage() {
         otrasMascotas: inquiry.otrasMascotas,
         experiencia: inquiry.experiencia,
         mensaje: inquiry.mensaje,
+        seguimiento: inquiry.seguimiento,
       });
       setInquirySubmitted(true);
     } catch (err: any) {

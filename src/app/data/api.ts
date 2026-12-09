@@ -53,6 +53,7 @@ export async function submitInquiry(inquiry: {
   otrasMascotas: string;
   experiencia: string;
   mensaje: string;
+  seguimiento: boolean;
 }) {
   return request("/inquiries", {
     method: "POST",
