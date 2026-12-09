@@ -70,6 +70,19 @@ export function SubmitAnimalPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
+
+    // Validate at least one social media link is provided
+    const hasSocialMedia = form.contactoInstagram || form.contactoFacebook || form.contactoTiktok;
+    if (!hasSocialMedia) {
+      setError("Por favor proporciona al menos un perfil de redes sociales (Instagram, Facebook o TikTok) para verificar tu identidad.");
+      // Scroll to the social media section
+      const socialSection = document.querySelector('[data-section="social-media"]');
+      if (socialSection) {
+        socialSection.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      return;
+    }
+
     setSubmitting(true);
     try {
       await submitAnimal(form);
@@ -453,37 +466,64 @@ export function SubmitAnimalPage() {
           </p>
         </div>
 
-        <div>
-          <label className="block mb-2">Instagram</label>
-          <input
-            type="url"
-            placeholder="https://www.instagram.com/tucuenta/"
-            value={form.contactoInstagram}
-            onChange={(e) => update("contactoInstagram", e.target.value)}
-            className={inputClass}
-          />
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label className="block mb-2">Facebook</label>
-            <input
-              type="url"
-              placeholder="https://www.facebook.com/tuperfil"
-              value={form.contactoFacebook}
-              onChange={(e) => update("contactoFacebook", e.target.value)}
-              className={inputClass}
-            />
+        {/* Social Media - At least one required */}
+        <div data-section="social-media" className="p-4 bg-primary/5 border border-primary/20 rounded-xl">
+          <div className="flex items-start gap-2 mb-3">
+            <div className={`w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 transition-colors ${
+              form.contactoInstagram || form.contactoFacebook || form.contactoTiktok
+                ? "bg-primary"
+                : "bg-primary"
+            }`}>
+              {form.contactoInstagram || form.contactoFacebook || form.contactoTiktok ? (
+                <CheckCircle2 className="w-3.5 h-3.5 text-primary-foreground" />
+              ) : (
+                <span className="text-primary-foreground text-xs" style={{ fontWeight: 700 }}>!</span>
+              )}
+            </div>
+            <div>
+              <p className="text-foreground" style={{ fontSize: "0.875rem", fontWeight: 600 }}>
+                Redes sociales (al menos una requerida) *
+              </p>
+              <p className="text-muted-foreground mt-1" style={{ fontSize: "0.8125rem" }}>
+                Proporciona al menos un perfil de redes sociales para verificar tu identidad. Esto nos ayuda a mantener la plataforma segura.
+              </p>
+            </div>
           </div>
-          <div>
-            <label className="block mb-2">TikTok</label>
-            <input
-              type="url"
-              placeholder="https://www.tiktok.com/@tucuenta"
-              value={form.contactoTiktok}
-              onChange={(e) => update("contactoTiktok", e.target.value)}
-              className={inputClass}
-            />
+
+          <div className="space-y-4">
+            <div>
+              <label className="block mb-2">Instagram</label>
+              <input
+                type="url"
+                placeholder="https://www.instagram.com/tucuenta/"
+                value={form.contactoInstagram}
+                onChange={(e) => update("contactoInstagram", e.target.value)}
+                className={inputClass}
+              />
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block mb-2">Facebook</label>
+                <input
+                  type="url"
+                  placeholder="https://www.facebook.com/tuperfil"
+                  value={form.contactoFacebook}
+                  onChange={(e) => update("contactoFacebook", e.target.value)}
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <label className="block mb-2">TikTok</label>
+                <input
+                  type="url"
+                  placeholder="https://www.tiktok.com/@tucuenta"
+                  value={form.contactoTiktok}
+                  onChange={(e) => update("contactoTiktok", e.target.value)}
+                  className={inputClass}
+                />
+              </div>
+            </div>
           </div>
         </div>
 
