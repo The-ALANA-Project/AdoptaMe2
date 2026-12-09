@@ -10,9 +10,6 @@ import { PrivacidadPage } from "./pages/PrivacidadPage";
 import { SobreMiPage } from "./pages/SobreMiPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { ErrorBoundaryPage } from "./pages/ErrorBoundaryPage";
-import { EmailPreviewAdopterPage } from "./pages/EmailPreviewAdopterPage";
-import { EmailPreviewAdminPage } from "./pages/EmailPreviewAdminPage";
-import { AdoptionSuccessPreviewPage } from "./pages/AdoptionSuccessPreviewPage";
 
 export const router = createBrowserRouter([
   {
@@ -28,9 +25,6 @@ export const router = createBrowserRouter([
       { path: "terminos", Component: TerminosPage },
       { path: "privacidad", Component: PrivacidadPage },
       { path: "sobre-mi", Component: SobreMiPage },
-      { path: "preview/email-adoptante", Component: EmailPreviewAdopterPage },
-      { path: "preview/email-admin", Component: EmailPreviewAdminPage },
-      { path: "preview/adoption-success", Component: AdoptionSuccessPreviewPage },
       { path: "*", Component: NotFoundPage },
     ],
   },
