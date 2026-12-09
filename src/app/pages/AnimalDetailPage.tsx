@@ -360,31 +360,23 @@ export function AnimalDetailPage() {
               </p>
               <p style={{ fontWeight: 500 }}>{animal.especie}</p>
             </div>
-            <div className="p-3 bg-muted/50 rounded-xl flex items-center gap-2">
-              {animal.vacunado ? (
-                <CheckCircle2 className="w-4 h-4 text-primary" />
-              ) : (
-                <XCircle className="w-4 h-4 text-destructive" />
-              )}
-              <span style={{ fontSize: "0.875rem" }}>Vacunado</span>
-            </div>
-            <div className="p-3 bg-muted/50 rounded-xl flex items-center gap-2">
-              {animal.esterilizado ? (
-                <CheckCircle2 className="w-4 h-4 text-primary" />
-              ) : (
-                <XCircle className="w-4 h-4 text-destructive" />
-              )}
-              <span style={{ fontSize: "0.875rem" }}>Esterilizado</span>
-            </div>
+          </div>
+
+          {/* Health tags */}
+          <div className="flex gap-2 flex-wrap mb-6">
+            <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full ${animal.vacunado ? 'bg-secondary text-primary' : 'bg-muted/50 text-muted-foreground'}`} style={{ fontSize: "0.75rem" }}>
+              {animal.vacunado ? <CheckCircle2 className="w-3.5 h-3.5" /> : <XCircle className="w-3.5 h-3.5" />}
+              Vacunado
+            </span>
+            <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full ${animal.esterilizado ? 'bg-secondary text-primary' : 'bg-muted/50 text-muted-foreground'}`} style={{ fontSize: "0.75rem" }}>
+              {animal.esterilizado ? <CheckCircle2 className="w-3.5 h-3.5" /> : <XCircle className="w-3.5 h-3.5" />}
+              Esterilizado
+            </span>
             {animal.desparasitado !== undefined && (
-              <div className="p-3 bg-muted/50 rounded-xl flex items-center gap-2 col-span-2">
-                {animal.desparasitado ? (
-                  <CheckCircle2 className="w-4 h-4 text-primary" />
-                ) : (
-                  <XCircle className="w-4 h-4 text-destructive" />
-                )}
-                <span style={{ fontSize: "0.875rem" }}>Desparasitado</span>
-              </div>
+              <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full ${animal.desparasitado ? 'bg-secondary text-primary' : 'bg-muted/50 text-muted-foreground'}`} style={{ fontSize: "0.75rem" }}>
+                {animal.desparasitado ? <CheckCircle2 className="w-3.5 h-3.5" /> : <XCircle className="w-3.5 h-3.5" />}
+                Desparasitado
+              </span>
             )}
           </div>
 
