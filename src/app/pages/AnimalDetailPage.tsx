@@ -647,7 +647,7 @@ export function AnimalDetailPage() {
                 {/* Section 3: Home situation */}
                 <div>
                   <div className="flex items-center gap-2 mb-2">
-                    <Home className="w-4 h-4 text-primary" />
+                    
                     <h3 style={{ fontSize: "1rem", fontWeight: 600 }}>Tu hogar</h3>
                   </div>
                   <p className="text-muted-foreground mb-4" style={{ fontSize: "0.8125rem", lineHeight: 1.5 }}>
