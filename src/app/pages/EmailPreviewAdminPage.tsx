@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 export function EmailPreviewAdminPage() {
   const animalNombre = "Luna";
   const animalId = "animal-1";
@@ -14,12 +16,53 @@ export function EmailPreviewAdminPage() {
   const instagram = "mariagarcia";
   const vivienda = "Departamento con balcon, piso 3";
   const otrasMascotas = "Un gato esterilizado de 4 años";
-  const experiencia = "He tenido perros toda mi vida, actualmente solo tengo un gato";
+  const experiencia =
+    "He tenido perros toda mi vida, actualmente solo tengo un gato";
   const mensaje =
     "Me encantaria darle un hogar a Luna. Tengo espacio suficiente y mucho amor para dar. Trabajo desde casa asi que podria darle toda la atencion que necesita.";
   const seguimiento = true;
 
-  const emailHtml = `
+  const [activeTab, setActiveTab] = useState<"current" | "proposed">(
+    "current"
+  );
+
+  // This is what the server ACTUALLY sends right now (plain HTML, no wrapper)
+  const currentEmailHtml = `
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="utf-8" /></head>
+<body style="margin:0; padding:24px; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+      <h2>Nueva solicitud de adopcion en AdoptaMe</h2>
+      <p>Alguien quiere adoptar a <strong>${animalNombre || animalId}</strong>.</p>
+      <h3>Datos del interesado</h3>
+      <ul>
+        <li><strong>Nombre:</strong> ${nombre}</li>
+        <li><strong>Email:</strong> ${email}</li>
+        <li><strong>Telefono:</strong> ${telefono}</li>
+        ${tipoDocumento && numeroDocumento ? `<li><strong>Documento:</strong> ${tipoDocumento} ${numeroDocumento}</li>` : ""}
+        <li><strong>Ubicacion:</strong> ${distrito}, ${provincia}, ${departamento}</li>
+        ${linkedin ? `<li><strong>LinkedIn:</strong> <a href="${linkedin}">${linkedin}</a></li>` : ""}
+        ${facebook ? `<li><strong>Facebook:</strong> ${facebook}</li>` : ""}
+        ${instagram ? `<li><strong>Instagram:</strong> @${instagram.replace("@", "")}</li>` : ""}
+      </ul>
+      <h3>Situacion del hogar</h3>
+      <ul>
+        <li><strong>Vivienda:</strong> ${vivienda || "No especificado"}</li>
+        <li><strong>Otras mascotas:</strong> ${otrasMascotas || "No especificado"}</li>
+        <li><strong>Experiencia previa:</strong> ${experiencia || "No especificado"}</li>
+      </ul>
+      <p><strong>Por que quiere adoptar:</strong></p>
+      <blockquote style="border-left: 3px solid #E2664A; padding-left: 12px; color: #333;">${mensaje}</blockquote>
+      <h3>Compromisos</h3>
+      <ul>
+        <li><strong>Seguimiento post-adopcion:</strong> ${seguimiento ? "✅ Aceptado" : "❌ No aceptado"}</li>
+      </ul>
+      <p>Revisa la solicitud en el panel de administracion de AdoptaMe.</p>
+</body>
+</html>`;
+
+  // This is the proposed branded version
+  const proposedEmailHtml = `
 <!DOCTYPE html>
 <html lang="es">
 <head><meta charset="utf-8" /></head>
@@ -106,6 +149,11 @@ export function EmailPreviewAdminPage() {
 </body>
 </html>`;
 
+  const tabs = [
+    { key: "current" as const, label: "Actual (servidor)" },
+    { key: "proposed" as const, label: "Propuesta (mejorado)" },
+  ];
+
   return (
     <div className="min-h-screen bg-background">
       <div className="max-w-3xl mx-auto px-4 py-8">
@@ -126,9 +174,54 @@ export function EmailPreviewAdminPage() {
             className="text-muted-foreground mt-1"
             style={{ fontSize: "0.875rem" }}
           >
-            Este es el correo que recibe el administrador cuando alguien envia
-            una solicitud de adopcion.
+            Compara el email actual que envia el servidor con la version
+            mejorada propuesta.
           </p>
+        </div>
+
+        {/* Tabs */}
+        <div className="flex gap-1 mb-4 p-1 bg-light-coral-tint rounded-xl w-fit">
+          {tabs.map((tab) => (
+            <button
+              key={tab.key}
+              onClick={() => setActiveTab(tab.key)}
+              className={`px-4 py-2 rounded-lg transition-all ${
+                activeTab === tab.key
+                  ? "bg-primary text-primary-foreground"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+              style={{ fontSize: "0.8125rem", fontWeight: 500 }}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        {/* Status badge */}
+        <div className="mb-4">
+          {activeTab === "current" ? (
+            <span
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-coral-tint text-primary"
+              style={{ fontSize: "0.75rem", fontWeight: 500 }}
+            >
+              <span
+                className="w-2 h-2 rounded-full"
+                style={{ backgroundColor: "#EF4444" }}
+              />
+              Este es el email que se envia actualmente — sin estilo
+            </span>
+          ) : (
+            <span
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-coral-tint text-primary"
+              style={{ fontSize: "0.75rem", fontWeight: 500 }}
+            >
+              <span
+                className="w-2 h-2 rounded-full"
+                style={{ backgroundColor: "#22C55E" }}
+              />
+              Version propuesta con branding de AdoptaMe
+            </span>
+          )}
         </div>
 
         <div
@@ -136,10 +229,12 @@ export function EmailPreviewAdminPage() {
           style={{ boxShadow: "0 4px 24px rgba(0,0,0,0.06)" }}
         >
           <iframe
-            srcDoc={emailHtml}
+            srcDoc={
+              activeTab === "current" ? currentEmailHtml : proposedEmailHtml
+            }
             title="Preview del email al admin"
             className="w-full border-0"
-            style={{ height: "950px" }}
+            style={{ height: activeTab === "current" ? "780px" : "950px" }}
           />
         </div>
       </div>
