@@ -522,9 +522,7 @@ export function AnimalDetailPage() {
           <div className="p-6 sm:p-8 lg:p-10 bg-card border border-border rounded-2xl">
             <div className="max-w-3xl mx-auto">
               <div className="text-center mb-8">
-                <div className="inline-flex items-center justify-center w-14 h-14 bg-primary/10 rounded-full mb-4">
-                  <Heart className="w-7 h-7 text-primary" />
-                </div>
+                
                 <h2 style={{ fontSize: "1.5rem", fontWeight: 600 }}>
                   Solicitud de adopcion para {animal.nombre}
                 </h2>
