@@ -447,6 +447,7 @@ app.post("/make-server-ba60542a/submissions", async (c) => {
       vacunado: !!vacunado,
       esterilizado: !!esterilizado,
       desparasitado: !!desparasitado,
+      urgente: !!body.urgente,
       contactoNombre,
       contactoEmail: contactoEmail || "",
       contactoWhatsapp: contactoWhatsapp || "",
@@ -479,6 +480,7 @@ app.post("/make-server-ba60542a/submissions", async (c) => {
         <li><strong>Vacunado:</strong> ${vacunado ? "Si" : "No"}</li>
         <li><strong>Esterilizado:</strong> ${esterilizado ? "Si" : "No"}</li>
         <li><strong>Desparasitado:</strong> ${desparasitado ? "Si" : "No"}</li>
+        <li><strong>Urgente:</strong> ${body.urgente ? "Si" : "No"}</li>
       </ul>
       <h3>Contacto del rescatista</h3>
       <ul>
@@ -712,6 +714,7 @@ app.post("/make-server-ba60542a/admin/approve/:id", async (c) => {
       vacunado: submission.vacunado,
       esterilizado: submission.esterilizado,
       desparasitado: submission.desparasitado,
+      urgente: !!submission.urgente,
       contactoNombre: submission.contactoNombre,
       contactoEmail: submission.contactoEmail,
       contactoWhatsapp: submission.contactoWhatsapp,

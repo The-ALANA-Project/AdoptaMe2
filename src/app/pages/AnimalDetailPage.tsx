@@ -18,6 +18,7 @@ import {
   Linkedin,
   Facebook,
   ChevronDown,
+  AlertTriangle,
 } from "lucide-react";
 import { getAnimals, getAnimal, submitInquiry, getRescuer } from "../data/api";
 import type { Animal, Rescuer } from "../data/types";
@@ -370,6 +371,12 @@ export function AnimalDetailPage() {
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-secondary text-primary border border-border rounded-full mt-2" style={{ fontSize: "0.8125rem", fontWeight: 500 }}>
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   Adoptado exitosamente
+                </div>
+              )}
+              {animal.urgente && !animal.adoptado && (
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-destructive/10 text-destructive border border-destructive/20 rounded-full mt-2 animate-pulse" style={{ fontSize: "0.8125rem", fontWeight: 600 }}>
+                  <AlertTriangle className="w-3.5 h-3.5" />
+                  Caso urgente — necesita hogar inmediatamente
                 </div>
               )}
             </div>
