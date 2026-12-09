@@ -479,7 +479,7 @@ export function AnimalDetailPage() {
                       className="mt-3 inline-flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground border border-primary rounded-xl hover:bg-background hover:text-primary transition-colors no-underline"
                       style={{ fontSize: "0.8125rem", fontWeight: 500 }}
                     >
-                      <Heart className="w-4 h-4" />
+                      
                       Apoyar a {rescuer.nombre.split(" ")[0]}
                     </a>
                   )}
