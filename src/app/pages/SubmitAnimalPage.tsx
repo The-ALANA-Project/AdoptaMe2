@@ -193,6 +193,17 @@ export function SubmitAnimalPage() {
         </div>
       </div>
 
+      <div className="p-4 bg-secondary border border-border rounded-xl mb-8">
+        <p style={{ fontWeight: 500, fontSize: "0.9375rem" }}>Tu perro tiene problemas de conducta?</p>
+        <p className="text-muted-foreground mt-1" style={{ fontSize: "0.8125rem", lineHeight: 1.6 }}>
+          Muchas veces el problema se puede resolver con ayuda profesional y no hace falta buscarle otro hogar.{" "}
+          <Link to="/adiestradores" className="text-primary underline">
+            Conoce a nuestros adiestradores de confianza
+          </Link>{" "}
+          antes de publicar.
+        </p>
+      </div>
+
       {error && (
         <div className="p-4 bg-destructive/10 border border-destructive/20 rounded-xl mb-6 text-destructive" style={{ fontSize: "0.875rem" }}>
           {error}

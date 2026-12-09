@@ -1572,6 +1572,25 @@ app.post("/make-server-ba60542a/trainer-applications", async (c) => {
       fechaEnvio: new Date().toISOString(),
     };
     await kv.set(`trainerapp:${id}`, application);
+    const a: any = application;
+    const link = (u: string) => u ? `<a href="${escapeHtml(u.startsWith("http") ? u : `https://${u}`)}">${escapeHtml(u)}</a>` : "";
+    await sendEmailNotification(
+      `Nueva postulacion de adiestrador: ${a.nombre}`,
+      `<h2>Nueva postulacion de adiestrador en AdoptaMe</h2>
+      <ul>
+        <li><strong>Nombre:</strong> ${escapeHtml(a.nombre)}</li>
+        <li><strong>Empresa:</strong> ${escapeHtml(a.empresa)}</li>
+        <li><strong>Zonas:</strong> ${escapeHtml(a.zonas)}</li>
+        <li><strong>Tarifas:</strong> ${escapeHtml(a.tarifas)}</li>
+        ${a.instagram ? `<li><strong>Instagram:</strong> ${link(a.instagram)}</li>` : ""}
+        ${a.facebook ? `<li><strong>Facebook:</strong> ${link(a.facebook)}</li>` : ""}
+        ${a.tiktok ? `<li><strong>TikTok:</strong> ${link(a.tiktok)}</li>` : ""}
+        <li><strong>WhatsApp:</strong> ${escapeHtml(a.whatsapp)}</li>
+        <li><strong>Email:</strong> ${escapeHtml(a.email)}</li>
+        <li><strong>Foto:</strong> ${link(a.foto)}</li>
+      </ul>
+      <p>Ingresa al <strong>panel de administracion</strong> &rarr; Adiestradores para aprobar o descartar la postulacion.</p>`
+    );
     return c.json({ message: "Solicitud enviada", id });
   } catch (err) {
     console.log(`Error submitting trainer application: ${err}`);
