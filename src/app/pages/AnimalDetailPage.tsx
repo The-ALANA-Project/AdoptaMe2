@@ -19,8 +19,8 @@ import {
   Facebook,
   ChevronDown,
 } from "lucide-react";
-import { getAnimals, getAnimal, submitInquiry } from "../data/api";
-import type { Animal } from "../data/types";
+import { getAnimals, getAnimal, submitInquiry, getRescuer } from "../data/api";
+import type { Animal, Rescuer } from "../data/types";
 import { AnimalCard } from "../components/AnimalCard";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import { SEO } from "../components/SEO";
@@ -100,6 +100,7 @@ export function AnimalDetailPage() {
   const [related, setRelated] = useState<Animal[]>([]);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
+  const [rescuer, setRescuer] = useState<Rescuer | null>(null);
 
   // Share menu
   const [showShareMenu, setShowShareMenu] = useState(false);
@@ -159,6 +160,13 @@ export function AnimalDetailPage() {
       })
       .finally(() => setLoading(false));
   }, [id]);
+
+  useEffect(() => {
+    if (!animal?.rescuerId) { setRescuer(null); return; }
+    getRescuer(animal.rescuerId)
+      .then((data) => setRescuer(data))
+      .catch(() => setRescuer(null));
+  }, [animal]);
 
   // Close share menu on outside click
   useEffect(() => {
