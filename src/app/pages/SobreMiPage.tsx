@@ -466,7 +466,7 @@ export function SobreMiPage() {
                           style={{ fontSize: "0.8125rem", fontWeight: 500 }}
                         >
                           <Heart className="w-4 h-4" />
-                          Apoyar a Braelia{braelia?.donacionLabel ? ` (${braelia.donacionLabel})` : " (PayPal)"}
+                          Apoyar a Braelia
                         </a>
                       )}
                     </div>

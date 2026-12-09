@@ -1220,7 +1220,7 @@ app.post("/make-server-ba60542a/admin/rescuers", async (c) => {
   if (!isAdmin(c)) return c.json({ error: "No autorizado" }, 401);
   try {
     const body = await c.req.json();
-    const { nombre, foto, bio, facebook, instagram, tiktok, web, email, whatsapp, donacion, donacionLabel } = body;
+    const { nombre, foto, bio, facebook, instagram, tiktok, web, email, whatsapp, donacion } = body;
     if (!nombre) return c.json({ error: "El nombre es requerido" }, 400);
 
     const id = await nextId("rescuer");
@@ -1236,7 +1236,6 @@ app.post("/make-server-ba60542a/admin/rescuers", async (c) => {
       email: email || "",
       whatsapp: whatsapp || "",
       donacion: donacion || "",
-      donacionLabel: donacionLabel || "",
       fechaCreacion: new Date().toISOString(),
     };
     await kv.set(`rescuer:${id}`, rescuer);
@@ -1303,7 +1302,6 @@ app.post("/make-server-ba60542a/admin/rescuers/seed-braelia", async (c) => {
       email: "",
       whatsapp: "",
       donacion: "https://www.paypal.me/misrescataditos",
-      donacionLabel: "PayPal",
       fechaCreacion: new Date().toISOString(),
     };
     await kv.set(`rescuer:${id}`, rescuer);

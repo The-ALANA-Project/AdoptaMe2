@@ -480,7 +480,7 @@ export function AnimalDetailPage() {
                       style={{ fontSize: "0.8125rem", fontWeight: 500 }}
                     >
                       <Heart className="w-4 h-4" />
-                      Apoyar a {rescuer.nombre.split(" ")[0]}{rescuer.donacionLabel ? ` (${rescuer.donacionLabel})` : ""}
+                      Apoyar a {rescuer.nombre.split(" ")[0]}
                     </a>
                   )}
                 </>
