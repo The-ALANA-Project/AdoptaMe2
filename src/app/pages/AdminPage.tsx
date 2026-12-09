@@ -71,6 +71,7 @@ export function AdminPage() {
   const [noteText, setNoteText] = useState<Record<string, string>>({});
   const [rescuerForm, setRescuerForm] = useState<Partial<Rescuer> | null>(null);
   const [editingRescuer, setEditingRescuer] = useState<Rescuer | null>(null);
+  const [pendingRescuerIds, setPendingRescuerIds] = useState<Record<string, string>>({});
 
   const loadData = useCallback(async () => {
     setLoading(true);
@@ -139,7 +140,8 @@ export function AdminPage() {
   const handleApprove = async (id: string) => {
     setActionLoading(id);
     try {
-      await adminApprove(password, id);
+      const rescuerId = pendingRescuerIds[id] || "";
+      await adminApprove(password, id, rescuerId);
       await loadData();
     } catch (err) {
       console.error("Error approving:", err);
@@ -580,6 +582,31 @@ export function AdminPage() {
                             {sub.contactoWeb}
                           </a>
                         )}
+                      </div>
+                    )}
+
+                    {/* Rescuer assignment before approval */}
+                    {rescuers.length > 0 && (
+                      <div className="p-3 bg-primary/5 border border-primary/10 rounded-xl">
+                        <label className="block text-muted-foreground mb-1.5" style={{ fontSize: "0.75rem", fontWeight: 500 }}>
+                          Vincular perfil de rescatista al aprobar
+                        </label>
+                        <select
+                          value={pendingRescuerIds[sub.id] || ""}
+                          onChange={(e) => setPendingRescuerIds((prev) => ({ ...prev, [sub.id]: e.target.value }))}
+                          className="w-full px-3 py-2 bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
+                          style={{ fontSize: "0.875rem" }}
+                        >
+                          <option value="">— Sin vincular —</option>
+                          {rescuers.map((r) => (
+                            <option key={r.id} value={r.id}>
+                              {r.nombre}{r.instagram ? ` (@${r.instagram})` : ""}
+                            </option>
+                          ))}
+                        </select>
+                        <p className="text-muted-foreground mt-1" style={{ fontSize: "0.6875rem" }}>
+                          Si seleccionas un rescatista, se vinculara automaticamente al aprobar
+                        </p>
                       </div>
                     )}
                   </div>

@@ -134,10 +134,11 @@ export async function adminSeedPending(password: string) {
   });
 }
 
-export async function adminApprove(password: string, id: string) {
+export async function adminApprove(password: string, id: string, rescuerId?: string) {
   return request(`/admin/approve/${id}`, {
     method: "POST",
-    headers: adminHeaders(password),
+    headers: { ...adminHeaders(password), "Content-Type": "application/json" },
+    body: JSON.stringify({ rescuerId: rescuerId || "" }),
   });
 }
 

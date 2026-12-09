@@ -682,6 +682,13 @@ app.post("/make-server-ba60542a/admin/approve/:id", async (c) => {
     const submission = await kv.get(`submission:${subId}`);
     if (!submission) return c.json({ error: "Envio no encontrado" }, 404);
 
+    // Optionally receive rescuerId from body
+    let rescuerId = "";
+    try {
+      const body = await c.req.json();
+      if (body?.rescuerId) rescuerId = body.rescuerId;
+    } catch { /* no body is fine */ }
+
     const animalId = await nextId("animal");
     const animal = {
       id: animalId,
@@ -708,6 +715,7 @@ app.post("/make-server-ba60542a/admin/approve/:id", async (c) => {
       fechaPublicacion: new Date().toISOString(),
       slug: await generateUniqueSlug(submission.nombre),
       adoptado: false,
+      ...(rescuerId ? { rescuerId } : {}),
     };
 
     await kv.set(`animal:${animalId}`, animal);
