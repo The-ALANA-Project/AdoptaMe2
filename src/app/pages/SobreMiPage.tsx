@@ -136,11 +136,7 @@ export function SobreMiPage() {
             >
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 sm:pb-24">
                 <div className="flex items-center gap-3 mb-4">
-                  <div
-                    className="w-10 h-10 rounded-full bg-primary/90 flex items-center justify-center"
-                  >
-                    <PawPrint className="w-5 h-5 text-primary-foreground" />
-                  </div>
+                  
                   <span
                     className="text-primary-foreground/70 uppercase tracking-widest"
                     style={{ fontSize: "0.75rem", fontWeight: 600, letterSpacing: "0.15em" }}
