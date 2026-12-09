@@ -40,17 +40,18 @@ export function TrainersPage() {
       />
 
       {/* Hero */}
-      <section className="relative flex items-end min-h-[26rem] sm:min-h-[30rem]">
+      <section className="relative flex items-end min-h-[32rem] sm:min-h-[36rem]">
         <img src={HERO_IMG} alt="Un perro dorado sonriente" className="absolute inset-0 w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
-          <div className="max-w-xl bg-background/90 backdrop-blur-md border border-border rounded-2xl p-8 shadow-lg">
-            <h1 style={{ fontSize: "2rem", fontWeight: 600, lineHeight: 1.15 }}>Red de adiestradores</h1>
-            <p className="text-muted-foreground mt-3" style={{ fontSize: "1rem", lineHeight: 1.7 }}>
+          <div className="max-w-md bg-background/70 backdrop-blur-sm border border-background/40 rounded-2xl p-6 shadow-lg">
+            <h1 style={{ fontSize: "1.75rem", fontWeight: 600, lineHeight: 1.15 }}>Red de adiestradores</h1>
+            <p className="text-foreground/80 mt-2" style={{ fontSize: "0.9375rem", lineHeight: 1.6 }}>
               A veces no entendemos las necesidades de nuestros companeros de cuatro patas, y es normal: muchas veces ni siquiera conocemos su historia completa. Si surgen problemas, no te desanimes y pide ayuda a un experto antes de rendirte.
             </p>
             <button
               onClick={() => setApplyOpen(true)}
-              className="mt-6 inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-xl hover:opacity-90 transition-opacity"
+              className="mt-5 inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-xl hover:opacity-90 transition-opacity"
             >
               <GraduationCap className="w-4 h-4" />
               Soy adiestrador y quiero postular
