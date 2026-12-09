@@ -67,7 +67,38 @@ export async function submitInquiry(inquiry: {
 }
 
 // --- Image Upload ---
-export async function uploadImage(file: File): Promise<string> {
+// WhatsApp skips link-preview images above ~300KB, so downscale before upload.
+async function compressImage(file: File, maxSide = 1200, quality = 0.8): Promise<File> {
+  try {
+    if (!file.type.startsWith("image/") || file.type === "image/gif") return file;
+    const bmp = await createImageBitmap(file);
+    const scale = Math.min(1, maxSide / Math.max(bmp.width, bmp.height));
+    const w = Math.round(bmp.width * scale);
+    const h = Math.round(bmp.height * scale);
+    const canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return file;
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, w, h);
+    ctx.drawImage(bmp, 0, 0, w, h);
+    let q = quality;
+    let blob: Blob | null = null;
+    for (let i = 0; i < 4; i++) {
+      blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, "image/jpeg", q));
+      if (blob && blob.size <= 280 * 1024) break;
+      q -= 0.15;
+    }
+    if (!blob || blob.size >= file.size) return file;
+    return new File([blob], file.name.replace(/\.[^.]+$/, "") + ".jpg", { type: "image/jpeg" });
+  } catch {
+    return file;
+  }
+}
+
+export async function uploadImage(original: File): Promise<string> {
+  const file = await compressImage(original);
   const formData = new FormData();
   formData.append("file", file);
 

@@ -268,8 +268,8 @@ function buildOgHtml(opts: {
   <meta property="og:title" content="${escapeHtml(title)}" />
   <meta property="og:description" content="${escapeHtml(description)}" />
   <meta property="og:image" content="${escapeHtml(image)}" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
+  <meta property="og:image:secure_url" content="${escapeHtml(image)}" />
+  <meta property="og:image:alt" content="${escapeHtml(title)}" />
   <meta property="og:site_name" content="AdoptaMe" />
   <meta property="og:locale" content="es_PE" />
 
@@ -323,7 +323,7 @@ app.get("/make-server-ba60542a/og", async (c) => {
           `en ${animal.ubicacion}`,
         ].filter(Boolean).join(", ");
         const description = `${descParts}. ${animal.adoptado ? "Ya fue adoptado exitosamente." : "Conocelo y dale un hogar amoroso."} Adopcion responsable en Peru a traves de AdoptaMe.`;
-        const image = animal.imagen || DEFAULT_OG_IMAGE;
+        const image = /^https:\/\//.test(animal.imagen || "") ? animal.imagen : DEFAULT_OG_IMAGE;
 
         const animalJsonLd = {
           "@context": "https://schema.org",
