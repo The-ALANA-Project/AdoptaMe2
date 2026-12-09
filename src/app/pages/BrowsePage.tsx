@@ -61,6 +61,21 @@ export function BrowsePage() {
         title="Animales en adopcion"
         description="Explora perros, gatos y otros animales rescatados disponibles para adopcion en Peru. Filtra por especie, tamano y sexo."
         path="/animales"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: "Animales en adopcion | AdoptaMe",
+          description: "Explora perros, gatos y otros animales rescatados disponibles para adopcion en Peru.",
+          url: "https://adoptame.pe/animales",
+          isPartOf: { "@type": "WebSite", name: "AdoptaMe", url: "https://adoptame.pe" },
+          breadcrumb: {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Inicio", item: "https://adoptame.pe" },
+              { "@type": "ListItem", position: 2, name: "Animales", item: "https://adoptame.pe/animales" },
+            ],
+          },
+        }}
       />
       {/* Header */}
       <div className="mb-8">

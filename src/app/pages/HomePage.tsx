@@ -52,6 +52,30 @@ export function HomePage() {
         title="Inicio"
         description="Encuentra a tu companero ideal. Plataforma comunitaria de adopcion animal en Peru. Perros y gatos rescatados buscan un hogar."
         path="/"
+        jsonLd={[
+          {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            name: "AdoptaMe",
+            url: "https://adoptame.pe",
+            logo: "https://teal-united-parrot-418.mypinata.cloud/ipfs/bafybeihscx6ivorazotnxpzv3gaz2p3a3fdnbs2x6lss6vpp5kmfa3tdai/AdoptaMe%20Social%20Crawler.png",
+            description: "Plataforma comunitaria de adopcion animal en Peru",
+            areaServed: { "@type": "Country", name: "Peru" },
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            name: "AdoptaMe",
+            url: "https://adoptame.pe",
+            description: "Encuentra a tu companero ideal. Plataforma comunitaria de adopcion animal en Peru.",
+            inLanguage: "es",
+            potentialAction: {
+              "@type": "SearchAction",
+              target: { "@type": "EntryPoint", urlTemplate: "https://adoptame.pe/animales?q={search_term_string}" },
+              "query-input": "required name=search_term_string",
+            },
+          },
+        ]}
       />
       {/* Hero */}
       <section className="relative overflow-hidden">
