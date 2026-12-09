@@ -60,10 +60,10 @@ export function CookieConsent() {
       className="fixed bottom-0 left-0 right-0 z-50 bg-background border-t border-border"
       style={{ animation: "slideUp 0.35s ease-out" }}
     >
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row items-center gap-3 sm:gap-4">
+      <div className="px-4 sm:px-6 py-3 flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4">
         <Cookie className="w-4 h-4 text-primary flex-shrink-0 hidden sm:block" />
         <p
-          className="text-muted-foreground text-center sm:text-left flex-1"
+          className="text-muted-foreground text-left"
           style={{ fontSize: "0.8125rem", lineHeight: 1.5 }}
         >
           Usamos cookies de analitica para mejorar AdoptaMe.{" "}
