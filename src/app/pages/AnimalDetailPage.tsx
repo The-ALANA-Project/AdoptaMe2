@@ -523,11 +523,11 @@ export function AnimalDetailPage() {
             <div className="max-w-3xl mx-auto">
               <div className="text-center mb-8">
                 
-                <h2 style={{ fontSize: "1.5rem", fontWeight: 600 }}>
+                <h2 className="text-left" style={{ fontSize: "1.5rem", fontWeight: 600 }}>
                   Solicitud de adopcion para {animal.nombre}
                 </h2>
                 <p
-                  className="text-muted-foreground mt-2"
+                  className="text-muted-foreground mt-2 text-left"
                   style={{ fontSize: "0.9375rem", lineHeight: 1.6, maxWidth: "560px" }}
                 >
                   Queremos asegurarnos de que {animal.nombre} llegue al mejor hogar posible.
