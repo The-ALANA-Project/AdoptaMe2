@@ -46,7 +46,7 @@ import {
   adminCreateRescuer,
   adminUpdateRescuer,
   adminDeleteRescuer,
-  adminSeedBraelia,
+  adminSeedRescuers,
 } from "../data/api";
 import type { Animal, Submission, Inquiry, Seguimiento, Rescuer } from "../data/types";
 import { AdminEditModal } from "../components/AdminEditModal";
@@ -981,13 +981,13 @@ export function AdminPage() {
         <div className="space-y-6">
           <div className="flex gap-2 flex-wrap">
             <button
-              onClick={async () => { setActionLoading("seedBraelia"); try { const res = await adminSeedBraelia(password); setSeedMsg(res.message); await loadData(); } catch (err: any) { setSeedMsg(`Error: ${err.message}`); } finally { setActionLoading(null); } }}
-              disabled={actionLoading === "seedBraelia"}
+              onClick={async () => { setActionLoading("seedRescuers"); try { const res = await adminSeedRescuers(password); setSeedMsg(res.message); await loadData(); } catch (err: any) { setSeedMsg(`Error: ${err.message}`); } finally { setActionLoading(null); } }}
+              disabled={actionLoading === "seedRescuers"}
               className="flex items-center gap-2 px-4 py-2 border border-primary/30 text-primary rounded-xl hover:bg-primary/5 transition-colors"
               style={{ fontSize: "0.875rem" }}
             >
-              {actionLoading === "seedBraelia" ? <Loader2 className="w-4 h-4 animate-spin" /> : <Database className="w-4 h-4" />}
-              Seed Braelia
+              {actionLoading === "seedRescuers" ? <Loader2 className="w-4 h-4 animate-spin" /> : <Database className="w-4 h-4" />}
+              Seed rescatistas
             </button>
             <button
               onClick={() => { setEditingRescuer(null); setRescuerForm({ nombre: "", foto: "", bio: "", facebook: "", instagram: "", tiktok: "", web: "", email: "", whatsapp: "", donacion: "" }); }}
@@ -1004,7 +1004,7 @@ export function AdminPage() {
               <User className="w-10 h-10 text-muted-foreground mx-auto mb-3" />
               <h3 className="mb-1">No hay rescatistas registrados</h3>
               <p className="text-muted-foreground" style={{ fontSize: "0.875rem" }}>
-                Usa "Seed Braelia" para crear el primer perfil
+                Usa "Seed rescatistas" para cargar perfiles predefinidos
               </p>
             </div>
           ) : (
