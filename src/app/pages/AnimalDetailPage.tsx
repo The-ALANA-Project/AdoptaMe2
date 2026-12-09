@@ -1065,7 +1065,7 @@ export function AnimalDetailPage() {
                   onClick={() => {
                     window.scrollTo({ top: 0, behavior: "smooth" });
                   }}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-border rounded-xl hover:bg-muted transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-border rounded-xl hover:bg-muted transition-colors sm:ml-auto"
                   style={{ fontWeight: 500, fontSize: "0.9375rem" }}
                 >
                   Volver al perfil de {animal.nombre}
