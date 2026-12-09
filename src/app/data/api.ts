@@ -11,7 +11,19 @@ async function request(path: string, options: RequestInit = {}) {
     headers["Authorization"] = `Bearer ${publicAnonKey}`;
   }
 
-  const res = await fetch(`${BASE}${path}`, { ...options, headers });
+  // Retry transient network failures ("Failed to fetch") on safe GET requests
+  const isGet = !options.method || options.method === "GET";
+  let res: Response | undefined;
+  for (let attempt = 0; attempt < (isGet ? 3 : 1); attempt++) {
+    try {
+      res = await fetch(`${BASE}${path}`, { ...options, headers });
+      break;
+    } catch (err) {
+      if (attempt === (isGet ? 2 : 0)) throw err;
+      await new Promise((r) => setTimeout(r, 400 * (attempt + 1)));
+    }
+  }
+  if (!res) throw new Error("Network error");
   const text = await res.text();
   let data: any;
   try {

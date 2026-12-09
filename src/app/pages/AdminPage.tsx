@@ -47,7 +47,6 @@ import {
 } from "../data/api";
 import type { Animal, Submission, Inquiry, Seguimiento, Rescuer } from "../data/types";
 import { AdminTrainersTab } from "../components/AdminTrainersTab";
-import { AdminImageOptimizer } from "../components/AdminImageOptimizer";
 import { AdminEditModal } from "../components/AdminEditModal";
 import { projectId, publicAnonKey } from "/utils/supabase/info";
 
@@ -456,10 +455,6 @@ export function AdminPage() {
           Adiestradores
         </button>
       </div>
-
-      {tab === "animals" && !loading && (
-        <AdminImageOptimizer password={password} animals={animals} onDone={loadData} />
-      )}
 
       {loading ? (
         <div className="flex items-center justify-center py-20">
