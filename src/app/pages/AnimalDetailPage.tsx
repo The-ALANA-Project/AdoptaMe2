@@ -548,7 +548,7 @@ export function AnimalDetailPage() {
                 {/* Section 1: Contact info */}
                 <div>
                   <div className="flex items-center gap-2 mb-4">
-                    <User className="w-4 h-4 text-primary" />
+                    
                     <h3 style={{ fontSize: "1rem", fontWeight: 600 }}>Tus datos de contacto</h3>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
