@@ -12,7 +12,15 @@ async function request(path: string, options: RequestInit = {}) {
   }
 
   const res = await fetch(`${BASE}${path}`, { ...options, headers });
-  const data = await res.json();
+  const text = await res.text();
+  let data: any;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    // Non-JSON body (e.g. "404 page not found" when the route isn't deployed yet)
+    data = { error: res.ok ? "Respuesta invalida del servidor" : `Error ${res.status}: ${text.slice(0, 100)}` };
+    if (res.ok) throw new Error(data.error);
+  }
 
   if (!res.ok) {
     console.error(`API error ${res.status} on ${path}:`, data);
