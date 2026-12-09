@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router";
-import { Cookie, X } from "lucide-react";
+import { Cookie } from "lucide-react";
 
 const CONSENT_KEY = "adoptame_cookie_consent";
 const GA_ID = "G-T3C0K5GXJK";
@@ -57,68 +57,38 @@ export function CookieConsent() {
 
   return (
     <div
-      className="fixed bottom-0 left-0 right-0 z-50 p-4 sm:p-6"
-      style={{ pointerEvents: "none" }}
+      className="fixed bottom-0 left-0 right-0 z-50 bg-background border-t border-border"
+      style={{ animation: "slideUp 0.35s ease-out" }}
     >
-      <div
-        className="max-w-lg mx-auto sm:mx-4 sm:ml-auto sm:mr-4 bg-background border border-border rounded-2xl shadow-lg p-5 sm:p-6"
-        style={{
-          pointerEvents: "auto",
-          animation: "slideUp 0.4s ease-out",
-        }}
-      >
-        {/* Close button */}
-        <button
-          onClick={handleReject}
-          className="absolute top-3 right-3 text-muted-foreground hover:text-foreground transition-colors"
-          aria-label="Cerrar"
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row items-center gap-3 sm:gap-4">
+        <Cookie className="w-4 h-4 text-primary flex-shrink-0 hidden sm:block" />
+        <p
+          className="text-muted-foreground text-center sm:text-left flex-1"
+          style={{ fontSize: "0.8125rem", lineHeight: 1.5 }}
         >
-          <X className="w-4 h-4" />
-        </button>
-
-        <div className="flex items-start gap-3 mb-4">
-          <div className="w-9 h-9 rounded-xl bg-secondary flex items-center justify-center flex-shrink-0 mt-0.5">
-            <Cookie className="w-5 h-5 text-primary" />
-          </div>
-          <div>
-            <h3
-              className="text-foreground mb-1"
-              style={{ fontSize: "0.9375rem", fontWeight: 600 }}
-            >
-              Cookies y privacidad
-            </h3>
-            <p
-              className="text-muted-foreground"
-              style={{ fontSize: "0.8125rem", lineHeight: 1.6 }}
-            >
-              Usamos cookies de Google Analytics para entender como se usa
-              AdoptaMe y mejorar la experiencia. No recopilamos datos personales
-              con fines comerciales.{" "}
-              <Link
-                to="/privacidad"
-                className="text-primary hover:underline"
-                onClick={() => setVisible(false)}
-              >
-                Politica de privacidad
-              </Link>
-            </p>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-3 justify-end">
+          Usamos cookies de analitica para mejorar AdoptaMe.{" "}
+          <Link
+            to="/privacidad"
+            className="text-primary hover:underline"
+            onClick={() => setVisible(false)}
+          >
+            Mas info
+          </Link>
+        </p>
+        <div className="flex items-center gap-2 flex-shrink-0">
           <button
             onClick={handleReject}
-            className="px-4 py-2 text-muted-foreground hover:text-foreground transition-colors rounded-xl"
+            className="px-3 py-1.5 text-muted-foreground hover:text-foreground transition-colors rounded-lg"
             style={{ fontSize: "0.8125rem", fontWeight: 500 }}
           >
             Rechazar
           </button>
           <button
             onClick={handleAccept}
-            className="px-5 py-2 bg-primary text-primary-foreground rounded-xl hover:opacity-90 transition-opacity"
+            className="px-4 py-1.5 bg-primary text-primary-foreground rounded-lg hover:opacity-90 transition-opacity"
             style={{ fontSize: "0.8125rem", fontWeight: 500 }}
           >
-            Aceptar cookies
+            Aceptar
           </button>
         </div>
       </div>
@@ -126,11 +96,9 @@ export function CookieConsent() {
       <style>{`
         @keyframes slideUp {
           from {
-            opacity: 0;
-            transform: translateY(20px);
+            transform: translateY(100%);
           }
           to {
-            opacity: 1;
             transform: translateY(0);
           }
         }
