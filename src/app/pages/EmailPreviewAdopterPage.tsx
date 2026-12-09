@@ -54,6 +54,17 @@ export function EmailPreviewAdopterPage() {
                   </td>
                 </tr>
               </table>
+
+              <!-- Social Crawler Image -->
+              <table width="100%" cellpadding="0" cellspacing="0" style="margin-top:32px;">
+                <tr>
+                  <td align="center">
+                    <a href="https://adoptame.pe" style="text-decoration:none;">
+                      <img src="https://teal-united-parrot-418.mypinata.cloud/ipfs/bafybeihscx6ivorazotnxpzv3gaz2p3a3fdnbs2x6lss6vpp5kmfa3tdai/AdoptaMe%20Social%20Crawler.png" alt="AdoptaMe — Adopta un animal en Peru" width="480" style="width:100%; max-width:480px; height:auto; border-radius:12px; display:block;" />
+                    </a>
+                  </td>
+                </tr>
+              </table>
             </td>
           </tr>
           <!-- Footer -->
@@ -107,7 +118,7 @@ export function EmailPreviewAdopterPage() {
             srcDoc={emailHtml}
             title="Preview del email al adoptante"
             className="w-full border-0"
-            style={{ height: "780px" }}
+            style={{ height: "1050px" }}
           />
         </div>
       </div>
