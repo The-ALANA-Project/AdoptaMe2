@@ -113,3 +113,22 @@ export interface Rescuer {
   donacion: string;
   fechaCreacion: string;
 }
+
+export interface Trainer {
+  id: string;
+  nombre: string;
+  empresa: string;
+  foto: string;
+  instagram: string;
+  facebook: string;
+  tiktok: string;
+  zonas: string;
+  tarifas: string;
+  email?: string;
+  whatsapp?: string;
+  fechaCreacion: string;
+}
+
+export interface TrainerApplication extends Omit<Trainer, "fechaCreacion"> {
+  fechaEnvio: string;
+}

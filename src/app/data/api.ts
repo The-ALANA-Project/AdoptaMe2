@@ -273,3 +273,56 @@ export async function adminSeedRescuers(password: string) {
     headers: adminHeaders(password),
   });
 }
+// --- Dog Trainers ---
+export async function getTrainers() {
+  const data = await request("/trainers");
+  return data.trainers || [];
+}
+
+export async function submitTrainerApplication(application: Record<string, string>) {
+  return request("/trainer-applications", {
+    method: "POST",
+    body: JSON.stringify(application),
+  });
+}
+
+export async function adminGetTrainers(password: string) {
+  const data = await request("/admin/trainers", { headers: adminHeaders(password) });
+  return data.trainers || [];
+}
+
+export async function adminGetTrainerApplications(password: string) {
+  const data = await request("/admin/trainer-applications", { headers: adminHeaders(password) });
+  return data.applications || [];
+}
+
+export async function adminCreateTrainer(password: string, trainer: Record<string, any>) {
+  return request("/admin/trainers", {
+    method: "POST",
+    headers: adminHeaders(password),
+    body: JSON.stringify(trainer),
+  });
+}
+
+export async function adminUpdateTrainer(password: string, id: string, updates: Record<string, any>) {
+  return request(`/admin/trainers/${id}`, {
+    method: "PUT",
+    headers: adminHeaders(password),
+    body: JSON.stringify(updates),
+  });
+}
+
+export async function adminDeleteTrainer(password: string, id: string) {
+  return request(`/admin/trainers/${id}`, { method: "DELETE", headers: adminHeaders(password) });
+}
+
+export async function adminApproveTrainerApplication(password: string, id: string) {
+  return request(`/admin/trainer-applications/${id}/approve`, {
+    method: "POST",
+    headers: adminHeaders(password),
+  });
+}
+
+export async function adminRejectTrainerApplication(password: string, id: string) {
+  return request(`/admin/trainer-applications/${id}`, { method: "DELETE", headers: adminHeaders(password) });
+}

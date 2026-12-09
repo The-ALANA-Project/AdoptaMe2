@@ -46,6 +46,7 @@ import {
   adminDeleteRescuer,
 } from "../data/api";
 import type { Animal, Submission, Inquiry, Seguimiento, Rescuer } from "../data/types";
+import { AdminTrainersTab } from "../components/AdminTrainersTab";
 import { AdminEditModal } from "../components/AdminEditModal";
 import { projectId, publicAnonKey } from "/utils/supabase/info";
 
@@ -66,7 +67,7 @@ export function AdminPage() {
   });
   const [authError, setAuthError] = useState("");
 
-  const [tab, setTab] = useState<"submissions" | "animals" | "inquiries" | "seguimiento" | "adoptados" | "rescuers">("animals");
+  const [tab, setTab] = useState<"submissions" | "animals" | "inquiries" | "seguimiento" | "adoptados" | "rescuers" | "trainers">("animals");
   const [submissions, setSubmissions] = useState<Submission[]>([]);
   const [animals, setAnimals] = useState<Animal[]>([]);
   const [inquiries, setInquiries] = useState<Inquiry[]>([]);
@@ -441,6 +442,17 @@ export function AdminPage() {
           style={{ fontSize: "0.875rem", fontWeight: 500 }}
         >
           Rescatistas ({rescuers.length})
+        </button>
+        <button
+          onClick={() => setTab("trainers")}
+          className={`px-5 py-2.5 rounded-lg transition-colors ${
+            tab === "trainers"
+              ? "bg-background text-foreground shadow-sm"
+              : "text-muted-foreground hover:text-foreground"
+          }`}
+          style={{ fontSize: "0.875rem", fontWeight: 500 }}
+        >
+          Adiestradores
         </button>
       </div>
 
@@ -1088,6 +1100,8 @@ export function AdminPage() {
             })}
           </div>
         )
+      ) : tab === "trainers" ? (
+        <AdminTrainersTab password={password} />
       ) : tab === "rescuers" ? (
         /* ===== Rescuers tab ===== */
         <div className="space-y-6">

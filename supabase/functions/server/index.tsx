@@ -402,6 +402,19 @@ app.get("/make-server-ba60542a/og", async (c) => {
       );
     }
 
+    // Trainers
+    if (path === "/adiestradores") {
+      return c.html(
+        buildOgHtml({
+          title: "Adiestradores de confianza | AdoptaMe",
+          description:
+            "Antes de rendirte, pide ayuda a un experto. Conoce a los adiestradores caninos recomendados por AdoptaMe en Peru.",
+          image: DEFAULT_OG_IMAGE,
+          url,
+        })
+      );
+    }
+
     // Sobre mi
     if (path === "/sobre-mi") {
       return c.html(
@@ -464,6 +477,7 @@ app.get("/make-server-ba60542a/sitemap", async (c) => {
       { loc: "/", changefreq: "daily", priority: "1.0" },
       { loc: "/animales", changefreq: "daily", priority: "0.9" },
       { loc: "/enviar", changefreq: "monthly", priority: "0.7" },
+      { loc: "/adiestradores", changefreq: "weekly", priority: "0.6" },
       { loc: "/sobre-mi", changefreq: "monthly", priority: "0.5" },
       { loc: "/terminos", changefreq: "yearly", priority: "0.3" },
       { loc: "/privacidad", changefreq: "yearly", priority: "0.3" },
@@ -1512,6 +1526,143 @@ app.delete("/make-server-ba60542a/admin/rescuers/:id", async (c) => {
     console.log(`Error deleting rescuer: ${err}`);
     return c.json({ error: `Error al eliminar rescatista: ${err}` }, 500);
   }
+});
+
+// =============================================
+// DOG TRAINERS ("Adiestradores")
+// =============================================
+
+const TRAINER_FIELDS = ["nombre", "empresa", "foto", "instagram", "facebook", "tiktok", "zonas", "tarifas"] as const;
+
+// Public view never exposes private contact details (email / whatsapp)
+function publicTrainer(t: any) {
+  const { email: _e, whatsapp: _w, ...rest } = t;
+  return rest;
+}
+
+// GET /trainers — public: list approved trainers
+app.get("/make-server-ba60542a/trainers", async (c) => {
+  try {
+    const trainers = await kv.getByPrefix("trainer:");
+    trainers.sort((a: any, b: any) =>
+      new Date(b.fechaCreacion).getTime() - new Date(a.fechaCreacion).getTime()
+    );
+    return c.json({ trainers: trainers.map(publicTrainer) });
+  } catch (err) {
+    console.log(`Error fetching trainers: ${err}`);
+    return c.json({ error: `Error fetching trainers: ${err}` }, 500);
+  }
+});
+
+// POST /trainer-applications — public: a trainer applies to join the pool
+app.post("/make-server-ba60542a/trainer-applications", async (c) => {
+  try {
+    const b = await c.req.json();
+    const required = ["nombre", "empresa", "foto", "zonas", "tarifas", "email", "whatsapp"];
+    if (required.some((k) => !String(b[k] || "").trim())) {
+      return c.json({ error: "Todos los campos son obligatorios." }, 400);
+    }
+    if (!b.instagram?.trim() && !b.facebook?.trim() && !b.tiktok?.trim()) {
+      return c.json({ error: "Agrega al menos un perfil de redes sociales." }, 400);
+    }
+    const id = await nextId("trainerapp");
+    const application = {
+      id,
+      ...Object.fromEntries([...TRAINER_FIELDS, "email", "whatsapp"].map((k) => [k, String(b[k] || "").trim()])),
+      fechaEnvio: new Date().toISOString(),
+    };
+    await kv.set(`trainerapp:${id}`, application);
+    return c.json({ message: "Solicitud enviada", id });
+  } catch (err) {
+    console.log(`Error submitting trainer application: ${err}`);
+    return c.json({ error: `Error al enviar solicitud: ${err}` }, 500);
+  }
+});
+
+// GET /admin/trainers — admin: trainers including private contact data
+app.get("/make-server-ba60542a/admin/trainers", async (c) => {
+  if (!isAdmin(c)) return c.json({ error: "No autorizado" }, 401);
+  const trainers = await kv.getByPrefix("trainer:");
+  trainers.sort((a: any, b: any) => new Date(b.fechaCreacion).getTime() - new Date(a.fechaCreacion).getTime());
+  return c.json({ trainers });
+});
+
+// GET /admin/trainer-applications — admin: pending applications
+app.get("/make-server-ba60542a/admin/trainer-applications", async (c) => {
+  if (!isAdmin(c)) return c.json({ error: "No autorizado" }, 401);
+  const applications = await kv.getByPrefix("trainerapp:");
+  applications.sort((a: any, b: any) => new Date(b.fechaEnvio).getTime() - new Date(a.fechaEnvio).getTime());
+  return c.json({ applications });
+});
+
+// POST /admin/trainers — admin: create a trainer
+app.post("/make-server-ba60542a/admin/trainers", async (c) => {
+  if (!isAdmin(c)) return c.json({ error: "No autorizado" }, 401);
+  try {
+    const b = await c.req.json();
+    if (!b.nombre?.trim()) return c.json({ error: "El nombre es requerido" }, 400);
+    const id = await nextId("trainer");
+    const trainer = {
+      id,
+      ...Object.fromEntries([...TRAINER_FIELDS, "email", "whatsapp"].map((k) => [k, String(b[k] || "").trim()])),
+      fechaCreacion: new Date().toISOString(),
+    };
+    await kv.set(`trainer:${id}`, trainer);
+    return c.json({ message: "Adiestrador creado", trainer });
+  } catch (err) {
+    console.log(`Error creating trainer: ${err}`);
+    return c.json({ error: `Error al crear adiestrador: ${err}` }, 500);
+  }
+});
+
+// PUT /admin/trainers/:id
+app.put("/make-server-ba60542a/admin/trainers/:id", async (c) => {
+  if (!isAdmin(c)) return c.json({ error: "No autorizado" }, 401);
+  try {
+    const id = c.req.param("id");
+    const existing = await kv.get(`trainer:${id}`);
+    if (!existing) return c.json({ error: "Adiestrador no encontrado" }, 404);
+    const updates = await c.req.json();
+    const updated = { ...existing, ...updates, id: existing.id, fechaCreacion: existing.fechaCreacion };
+    await kv.set(`trainer:${id}`, updated);
+    return c.json({ message: "Adiestrador actualizado", trainer: updated });
+  } catch (err) {
+    return c.json({ error: `Error al actualizar adiestrador: ${err}` }, 500);
+  }
+});
+
+// DELETE /admin/trainers/:id
+app.delete("/make-server-ba60542a/admin/trainers/:id", async (c) => {
+  if (!isAdmin(c)) return c.json({ error: "No autorizado" }, 401);
+  const id = c.req.param("id");
+  if (!(await kv.get(`trainer:${id}`))) return c.json({ error: "Adiestrador no encontrado" }, 404);
+  await kv.del(`trainer:${id}`);
+  return c.json({ message: "Adiestrador eliminado" });
+});
+
+// POST /admin/trainer-applications/:id/approve — publish application as trainer
+app.post("/make-server-ba60542a/admin/trainer-applications/:id/approve", async (c) => {
+  if (!isAdmin(c)) return c.json({ error: "No autorizado" }, 401);
+  try {
+    const appId = c.req.param("id");
+    const application = await kv.get(`trainerapp:${appId}`);
+    if (!application) return c.json({ error: "Solicitud no encontrada" }, 404);
+    const id = await nextId("trainer");
+    const { id: _i, fechaEnvio: _f, ...data } = application;
+    const trainer = { id, ...data, fechaCreacion: new Date().toISOString() };
+    await kv.set(`trainer:${id}`, trainer);
+    await kv.del(`trainerapp:${appId}`);
+    return c.json({ message: "Adiestrador aprobado", trainer });
+  } catch (err) {
+    return c.json({ error: `Error al aprobar solicitud: ${err}` }, 500);
+  }
+});
+
+// DELETE /admin/trainer-applications/:id — reject
+app.delete("/make-server-ba60542a/admin/trainer-applications/:id", async (c) => {
+  if (!isAdmin(c)) return c.json({ error: "No autorizado" }, 401);
+  await kv.del(`trainerapp:${c.req.param("id")}`);
+  return c.json({ message: "Solicitud descartada" });
 });
 
 // POST /admin/rescuers/seed — seed predefined rescuer profiles (idempotent)

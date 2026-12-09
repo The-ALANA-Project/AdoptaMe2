@@ -8,6 +8,7 @@ import { AdminPage } from "./pages/AdminPage";
 import { TerminosPage } from "./pages/TerminosPage";
 import { PrivacidadPage } from "./pages/PrivacidadPage";
 import { SobreMiPage } from "./pages/SobreMiPage";
+import { TrainersPage } from "./pages/TrainersPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { ErrorBoundaryPage } from "./pages/ErrorBoundaryPage";
 
@@ -21,6 +22,7 @@ export const router = createBrowserRouter([
       { path: "animales", Component: BrowsePage },
       { path: "animales/:id", Component: AnimalDetailPage },
       { path: "enviar", Component: SubmitAnimalPage },
+      { path: "adiestradores", Component: TrainersPage },
       { path: "admin", Component: AdminPage },
       { path: "terminos", Component: TerminosPage },
       { path: "privacidad", Component: PrivacidadPage },

@@ -23,6 +23,7 @@ export function Navbar() {
     { to: "/", label: "Inicio" },
     { to: "/animales", label: "Adoptar" },
     { to: "/enviar", label: "Publicar" },
+    { to: "/adiestradores", label: "Adiestradores" },
   ];
 
   const isActive = (path: string) => location.pathname === path;
