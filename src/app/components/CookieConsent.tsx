@@ -78,7 +78,7 @@ export function CookieConsent() {
         <div className="flex items-center gap-2 flex-shrink-0">
           <button
             onClick={handleReject}
-            className="px-3 py-1.5 text-muted-foreground hover:text-foreground transition-colors rounded-lg"
+            className="px-3 py-1.5 text-muted-foreground hover:text-foreground rounded-lg border border-primary/30 hover:border-primary transition-all"
             style={{ fontSize: "0.8125rem", fontWeight: 500 }}
           >
             Rechazar
