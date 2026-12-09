@@ -294,15 +294,15 @@ export function AnimalDetailPage() {
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
         {/* Image — portrait format */}
         <div className="lg:col-span-3">
-          <div className="rounded-2xl overflow-hidden aspect-[4/5] bg-muted">
+          <div className="rounded-2xl overflow-hidden bg-muted">
             {animal.imagen ? (
               <ImageWithFallback
                 src={animal.imagen}
                 alt={animal.nombre}
-                className="w-full h-full object-cover"
+                className="w-full h-auto block"
               />
             ) : (
-              <div className="w-full h-full flex items-center justify-center">
+              <div className="w-full aspect-[4/5] flex items-center justify-center">
                 <span style={{ fontSize: "5rem" }}>🐾</span>
               </div>
             )}
