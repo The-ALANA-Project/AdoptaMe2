@@ -287,6 +287,8 @@ export function AnimalDetailPage() {
 
   const inputClass =
     "w-full px-4 py-3 bg-input-background border border-border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary";
+  const selectClass =
+    `${inputClass} pr-10`;
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-10">
@@ -604,7 +606,7 @@ export function AnimalDetailPage() {
                       <select
                         value={inquiry.tipoDocumento}
                         onChange={(e) => setInquiry((p) => ({ ...p, tipoDocumento: e.target.value }))}
-                        className={inputClass}
+                        className={selectClass}
                       >
                         <option value="">Seleccionar...</option>
                         <option value="DNI">DNI</option>
@@ -733,7 +735,7 @@ export function AnimalDetailPage() {
                       <select
                         value={inquiry.vivienda}
                         onChange={(e) => setInquiry((p) => ({ ...p, vivienda: e.target.value }))}
-                        className={inputClass}
+                        className={selectClass}
                       >
                         <option value="">Seleccionar...</option>
                         <option value="Casa propia">Casa propia</option>
@@ -750,7 +752,7 @@ export function AnimalDetailPage() {
                       <select
                         value={inquiry.otrasMascotas}
                         onChange={(e) => setInquiry((p) => ({ ...p, otrasMascotas: e.target.value }))}
-                        className={inputClass}
+                        className={selectClass}
                       >
                         <option value="">Seleccionar...</option>
                         <option value="Ninguna">Ninguna</option>
@@ -769,7 +771,7 @@ export function AnimalDetailPage() {
                       <select
                         value={inquiry.experiencia}
                         onChange={(e) => setInquiry((p) => ({ ...p, experiencia: e.target.value }))}
-                        className={inputClass}
+                        className={selectClass}
                       >
                         <option value="">Seleccionar...</option>
                         <option value="Primera vez">Es mi primera mascota</option>
