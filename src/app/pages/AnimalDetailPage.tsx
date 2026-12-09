@@ -587,7 +587,7 @@ export function AnimalDetailPage() {
                   document.getElementById("adoption-form")?.scrollIntoView({ behavior: "smooth", block: "start" });
                 }, 100);
               }}
-              className="w-full flex items-center justify-center gap-2 px-6 py-4 bg-primary text-primary-foreground rounded-xl hover:opacity-90 transition-opacity"
+              className="w-full flex items-center justify-center gap-2 px-6 py-4 bg-primary text-primary-foreground border border-primary rounded-xl hover:bg-background hover:text-primary transition-colors"
               style={{ fontWeight: 500, fontSize: "1.0625rem" }}
             >
               <Heart className="w-5 h-5" />
