@@ -19,6 +19,10 @@ export function HomePage() {
       .finally(() => setLoading(false));
   }, []);
 
+  // Only show available (not adopted) animals in public views
+  const availableAnimals = animals.filter((a) => !a.adoptado);
+  const featured = availableAnimals.slice(0, 6);
+
   // Randomized hero slideshow from available animals with images
   const heroAnimals = availableAnimals.filter((a) => a.imagen).slice(0, 6);
 
@@ -29,10 +33,6 @@ export function HomePage() {
     }, 4000);
     return () => clearInterval(timer);
   }, [heroAnimals.length]);
-
-  // Only show available (not adopted) animals in public views
-  const availableAnimals = animals.filter((a) => !a.adoptado);
-  const featured = availableAnimals.slice(0, 6);
 
   // 3 random available animals for the mid-page showcase
   // Urgent animals get priority, then fill remaining slots with random available
