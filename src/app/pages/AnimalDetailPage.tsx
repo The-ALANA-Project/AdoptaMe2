@@ -578,10 +578,11 @@ export function AnimalDetailPage() {
                     </div>
                     <div>
                       <label className="block mb-1.5" style={{ fontSize: "0.875rem" }}>
-                        Correo electronico
+                        Correo electronico *
                       </label>
                       <input
                         type="email"
+                        required
                         placeholder="tu@correo.com"
                         value={inquiry.email}
                         onChange={(e) => setInquiry((p) => ({ ...p, email: e.target.value }))}
@@ -590,10 +591,11 @@ export function AnimalDetailPage() {
                     </div>
                     <div>
                       <label className="block mb-1.5" style={{ fontSize: "0.875rem" }}>
-                        Telefono / WhatsApp
+                        Telefono / WhatsApp *
                       </label>
                       <input
                         type="tel"
+                        required
                         placeholder="+51 999 999 999"
                         value={inquiry.telefono}
                         onChange={(e) => setInquiry((p) => ({ ...p, telefono: e.target.value }))}
@@ -633,10 +635,11 @@ export function AnimalDetailPage() {
                     )}
                     <div>
                       <label className="block mb-1.5" style={{ fontSize: "0.875rem" }}>
-                        Departamento
+                        Departamento *
                       </label>
                       <input
                         type="text"
+                        required
                         placeholder="Lima"
                         value={inquiry.departamento}
                         onChange={(e) => setInquiry((p) => ({ ...p, departamento: e.target.value }))}
@@ -645,10 +648,11 @@ export function AnimalDetailPage() {
                     </div>
                     <div>
                       <label className="block mb-1.5" style={{ fontSize: "0.875rem" }}>
-                        Provincia
+                        Provincia *
                       </label>
                       <input
                         type="text"
+                        required
                         placeholder="Lima"
                         value={inquiry.provincia}
                         onChange={(e) => setInquiry((p) => ({ ...p, provincia: e.target.value }))}
@@ -657,10 +661,11 @@ export function AnimalDetailPage() {
                     </div>
                     <div>
                       <label className="block mb-1.5" style={{ fontSize: "0.875rem" }}>
-                        Distrito
+                        Distrito *
                       </label>
                       <input
                         type="text"
+                        required
                         placeholder="Lima"
                         value={inquiry.distrito}
                         onChange={(e) => setInquiry((p) => ({ ...p, distrito: e.target.value }))}
