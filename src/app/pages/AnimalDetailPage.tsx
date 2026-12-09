@@ -528,7 +528,7 @@ export function AnimalDetailPage() {
                 </h2>
                 <p
                   className="text-muted-foreground mt-2"
-                  style={{ fontSize: "0.9375rem", lineHeight: 1.6, maxWidth: "560px", margin: "0.5rem auto 0" }}
+                  style={{ fontSize: "0.9375rem", lineHeight: 1.6, maxWidth: "560px" }}
                 >
                   Queremos asegurarnos de que {animal.nombre} llegue al mejor hogar posible.
                   Completa este formulario y revisaremos tu solicitud para ponerte en contacto con su rescatista.
