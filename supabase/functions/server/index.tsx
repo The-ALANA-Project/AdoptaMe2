@@ -77,7 +77,7 @@ async function sendEmailNotification(subject: string, htmlBody: string) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        from: "AdoptaMe <onboarding@resend.dev>",
+        from: "AdoptaMe <hola@adoptame.pe>",
         to: [ADMIN_EMAIL],
         subject,
         html: htmlBody,
