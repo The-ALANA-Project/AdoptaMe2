@@ -116,6 +116,9 @@ export function AnimalDetailPage() {
     telefono: "",
     tipoDocumento: "",
     numeroDocumento: "",
+    departamento: "",
+    provincia: "",
+    distrito: "",
     linkedin: "",
     facebook: "",
     instagram: "",
@@ -234,6 +237,9 @@ export function AnimalDetailPage() {
         telefono: inquiry.telefono,
         tipoDocumento: inquiry.tipoDocumento,
         numeroDocumento: inquiry.numeroDocumento,
+        departamento: inquiry.departamento,
+        provincia: inquiry.provincia,
+        distrito: inquiry.distrito,
         linkedin: inquiry.linkedin,
         facebook: inquiry.facebook,
         instagram: inquiry.instagram,
@@ -627,6 +633,42 @@ export function AnimalDetailPage() {
                         />
                       </div>
                     )}
+                    <div>
+                      <label className="block mb-1.5" style={{ fontSize: "0.875rem" }}>
+                        Departamento
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="Lima"
+                        value={inquiry.departamento}
+                        onChange={(e) => setInquiry((p) => ({ ...p, departamento: e.target.value }))}
+                        className={inputClass}
+                      />
+                    </div>
+                    <div>
+                      <label className="block mb-1.5" style={{ fontSize: "0.875rem" }}>
+                        Provincia
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="Lima"
+                        value={inquiry.provincia}
+                        onChange={(e) => setInquiry((p) => ({ ...p, provincia: e.target.value }))}
+                        className={inputClass}
+                      />
+                    </div>
+                    <div>
+                      <label className="block mb-1.5" style={{ fontSize: "0.875rem" }}>
+                        Distrito
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="Lima"
+                        value={inquiry.distrito}
+                        onChange={(e) => setInquiry((p) => ({ ...p, distrito: e.target.value }))}
+                        className={inputClass}
+                      />
+                    </div>
                   </div>
                 </div>
 
