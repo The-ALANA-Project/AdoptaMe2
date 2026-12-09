@@ -1,0 +1,11 @@
+{
+  "title": "AdoptaMe",
+  "description": "Connect with a community to adopt pets through a user-friendly platform that allows easy animal listings and social logins, all in Spanish.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
