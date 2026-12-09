@@ -355,7 +355,7 @@ export function AdminPage() {
           }`}
           style={{ fontSize: "0.875rem", fontWeight: 500 }}
         >
-          Publicados ({animals.length})
+          Publicados ({animals.filter((a) => !a.adoptado).length})
         </button>
         <button
           onClick={() => setTab("seguimiento")}
@@ -1002,17 +1002,20 @@ export function AdminPage() {
         </div>
       ) : (
         /* ===== Animals tab ===== */
-        animals.length === 0 ? (
-          <div className="text-center py-16 bg-card border border-border rounded-2xl">
-            <PawPrint className="w-10 h-10 text-muted-foreground mx-auto mb-3" />
-            <h3 className="mb-1">No hay animales publicados</h3>
-            <p className="text-muted-foreground" style={{ fontSize: "0.875rem" }}>
-              Aprueba envios pendientes para publicar animales
-            </p>
-          </div>
-        ) : (
-          <div className="space-y-3">
-            {animals.map((animal) => (
+        (() => {
+          // Filter out adopted animals from the Publicados tab - they belong in Seguimiento
+          const availableAnimals = animals.filter((a) => !a.adoptado);
+          return availableAnimals.length === 0 ? (
+            <div className="text-center py-16 bg-card border border-border rounded-2xl">
+              <PawPrint className="w-10 h-10 text-muted-foreground mx-auto mb-3" />
+              <h3 className="mb-1">No hay animales disponibles</h3>
+              <p className="text-muted-foreground" style={{ fontSize: "0.875rem" }}>
+                Aprueba envios pendientes para publicar animales
+              </p>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {availableAnimals.map((animal) => (
               <div key={animal.id} className="flex items-center justify-between p-4 bg-card border border-border rounded-xl hover:border-primary transition-colors">
                 <div className="flex items-center gap-4">
                   {animal.imagen && (
@@ -1095,9 +1098,10 @@ export function AdminPage() {
                   )}
                 </div>
               </div>
-            ))}
-          </div>
-        )
+              ))}
+            </div>
+          );
+        })()
       )}
 
       {/* Edit Modal */}
