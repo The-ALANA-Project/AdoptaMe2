@@ -26,6 +26,12 @@ import { AnimalCard } from "../components/AnimalCard";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import { SEO } from "../components/SEO";
 
+function toWhatsAppUrl(phone: string): string {
+  const digits = phone.replace(/\D/g, "");
+  const withCountry = digits.startsWith("51") ? digits : `51${digits}`;
+  return `https://wa.me/${withCountry}`;
+}
+
 // Social share icons as inline SVGs for reliability
 function TwitterIcon({ className }: { className?: string }) {
   return (
@@ -508,6 +514,12 @@ export function AnimalDetailPage() {
                     <p className="text-muted-foreground mb-3" style={{ fontSize: "0.8125rem", lineHeight: 1.6 }}>{rescuer.bio}</p>
                   )}
                   <div className="flex flex-wrap gap-2">
+                    {rescuer.whatsapp && (
+                      <a href={toWhatsAppUrl(rescuer.whatsapp)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-background border border-border rounded-lg text-[#25D366] hover:border-[#25D366] transition-colors no-underline" style={{ fontSize: "0.8125rem" }}>
+                        <WhatsAppIcon className="w-3.5 h-3.5" />
+                        WhatsApp
+                      </a>
+                    )}
                     {rescuer.facebook && (
                       <a href={rescuer.facebook.startsWith("http") ? rescuer.facebook : `https://${rescuer.facebook}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-background border border-border rounded-lg text-primary hover:border-primary transition-colors no-underline" style={{ fontSize: "0.8125rem" }}>
                         <Facebook className="w-3.5 h-3.5" />
@@ -553,8 +565,13 @@ export function AnimalDetailPage() {
                   </div>
                   <div className="min-w-0">
                     <p style={{ fontWeight: 500 }}>{animal.contactoNombre}</p>
-                    {(animal.contactoInstagram || animal.contactoFacebook || animal.contactoTiktok) && (
+                    {(animal.contactoWhatsapp || animal.contactoInstagram || animal.contactoFacebook || animal.contactoTiktok) && (
                       <div className="flex flex-wrap gap-2 mt-1.5">
+                        {animal.contactoWhatsapp && (
+                          <a href={toWhatsAppUrl(animal.contactoWhatsapp)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 px-2 py-0.5 bg-background border border-border rounded-lg text-[#25D366] hover:border-[#25D366] transition-colors no-underline" style={{ fontSize: "0.8125rem" }}>
+                            <WhatsAppIcon className="w-3.5 h-3.5" />WhatsApp
+                          </a>
+                        )}
                         {animal.contactoInstagram && (
                           <a href={animal.contactoInstagram.startsWith("http") ? animal.contactoInstagram : `https://${animal.contactoInstagram}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 px-2 py-0.5 bg-background border border-border rounded-lg text-primary hover:border-primary transition-colors no-underline" style={{ fontSize: "0.8125rem" }}>
                             <Instagram className="w-3.5 h-3.5" />Instagram
