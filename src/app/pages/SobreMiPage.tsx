@@ -134,7 +134,7 @@ export function SobreMiPage() {
               className="fixed bottom-0 left-0 w-full"
               style={{ transform: `translateY(${titleOffset * -0.5}px)` }}
             >
-              <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 pb-20 sm:pb-24">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 sm:pb-24">
                 <div className="flex items-center gap-3 mb-4">
                   <div
                     className="w-10 h-10 rounded-full bg-primary/90 flex items-center justify-center"
@@ -157,7 +157,7 @@ export function SobreMiPage() {
                     maxWidth: "640px",
                   }}
                 >
-                  Hola, soy Stella
+                  Este es Zeus
                 </h1>
                 <p
                   className="text-primary-foreground/70"
@@ -167,7 +167,7 @@ export function SobreMiPage() {
                     maxWidth: "480px",
                   }}
                 >
-                  Y esta es la historia de por que cree AdoptaMe
+                  Y el es la razon por la que todo esto empezo
                 </p>
               </div>
             </div>
