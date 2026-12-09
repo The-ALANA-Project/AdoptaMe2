@@ -1,4 +1,4 @@
-import { Helmet } from "react-helmet-async";
+import { useEffect } from "react";
 
 const FAVICON =
   "https://teal-united-parrot-418.mypinata.cloud/ipfs/bafybeihscx6ivorazotnxpzv3gaz2p3a3fdnbs2x6lss6vpp5kmfa3tdai/AdoptaMe%20Favicon.png";
@@ -13,42 +13,74 @@ interface SEOProps {
   image?: string;
 }
 
+function setMeta(attr: string, attrValue: string, content: string) {
+  let el = document.querySelector(`meta[${attr}="${attrValue}"]`);
+  if (!el) {
+    el = document.createElement("meta");
+    el.setAttribute(attr, attrValue);
+    document.head.appendChild(el);
+  }
+  el.setAttribute("content", content);
+}
+
+function setLink(rel: string, href: string, extra?: Record<string, string>) {
+  const selector = extra
+    ? `link[rel="${rel}"][type="${extra.type}"]`
+    : `link[rel="${rel}"]`;
+  let el = document.querySelector(selector) as HTMLLinkElement | null;
+  if (!el) {
+    el = document.createElement("link");
+    el.setAttribute("rel", rel);
+    if (extra) {
+      for (const [k, v] of Object.entries(extra)) el.setAttribute(k, v);
+    }
+    document.head.appendChild(el);
+  }
+  el.setAttribute("href", href);
+}
+
 export function SEO({
   title,
   description = "Encuentra a tu companero ideal. Plataforma comunitaria de adopcion animal en Peru.",
   path = "",
   image = OG_IMAGE,
 }: SEOProps) {
-  const fullTitle = title ? `${title} | AdoptaMe` : "AdoptaMe — Adopta un animal en Peru";
+  const fullTitle = title
+    ? `${title} | AdoptaMe`
+    : "AdoptaMe — Adopta un animal en Peru";
   const url = `${SITE_URL}${path}`;
 
-  return (
-    <Helmet>
-      <title>{fullTitle}</title>
-      <meta name="description" content={description} />
-      <link rel="icon" type="image/png" href={FAVICON} />
-      <link rel="apple-touch-icon" href={FAVICON} />
+  useEffect(() => {
+    document.title = fullTitle;
+    document.documentElement.lang = "es";
 
-      {/* Open Graph */}
-      <meta property="og:type" content="website" />
-      <meta property="og:url" content={url} />
-      <meta property="og:title" content={fullTitle} />
-      <meta property="og:description" content={description} />
-      <meta property="og:image" content={image} />
-      <meta property="og:site_name" content="AdoptaMe" />
-      <meta property="og:locale" content="es_PE" />
+    // Favicon
+    setLink("icon", FAVICON, { type: "image/png" });
+    setLink("apple-touch-icon", FAVICON);
 
-      {/* Twitter / X */}
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content={fullTitle} />
-      <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={image} />
+    // Description
+    setMeta("name", "description", description);
+    setMeta("name", "robots", "index, follow");
+    setMeta("name", "theme-color", "#E2664A");
 
-      {/* Misc */}
-      <meta name="theme-color" content="#E2664A" />
-      <link rel="canonical" href={url} />
-      <meta name="robots" content="index, follow" />
-      <html lang="es" />
-    </Helmet>
-  );
+    // Open Graph
+    setMeta("property", "og:type", "website");
+    setMeta("property", "og:url", url);
+    setMeta("property", "og:title", fullTitle);
+    setMeta("property", "og:description", description);
+    setMeta("property", "og:image", image);
+    setMeta("property", "og:site_name", "AdoptaMe");
+    setMeta("property", "og:locale", "es_PE");
+
+    // Twitter / X
+    setMeta("name", "twitter:card", "summary_large_image");
+    setMeta("name", "twitter:title", fullTitle);
+    setMeta("name", "twitter:description", description);
+    setMeta("name", "twitter:image", image);
+
+    // Canonical
+    setLink("canonical", url);
+  }, [fullTitle, description, url, image]);
+
+  return null;
 }
