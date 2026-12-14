@@ -153,13 +153,17 @@ export function AnimalDetailPage() {
           return;
         }
         setAnimal(data);
-        return getAnimals().then((all: Animal[]) => {
-          setRelated(
-            all
-              .filter((a) => a.id !== data.id && a.especie === data.especie)
-              .slice(0, 3)
-          );
-        });
+        // Related animals are optional: a failure here must never turn a
+        // successfully loaded animal into a "not found" page.
+        getAnimals()
+          .then((all: Animal[]) => {
+            setRelated(
+              all
+                .filter((a) => a.id !== data.id && a.especie === data.especie)
+                .slice(0, 3)
+            );
+          })
+          .catch((err) => console.error("Error loading related animals:", err));
       })
       .catch((err) => {
         console.error("Error loading animal:", err);
