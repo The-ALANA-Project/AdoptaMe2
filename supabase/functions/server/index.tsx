@@ -358,6 +358,11 @@ app.get("/make-server-ba60542a/og", async (c) => {
 
         return c.html(buildOgHtml({ title, description, image, url, jsonLd: animalJsonLd }));
       }
+      // Unknown animal: real 404 so search engines drop it instead of "soft 404"
+      return c.html(
+        `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8" /><meta name="robots" content="noindex" /><title>Animal no encontrado | AdoptaMe</title></head><body><h1>Animal no encontrado</h1></body></html>`,
+        404
+      );
     }
 
     // Browse page
